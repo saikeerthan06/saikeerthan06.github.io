@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import { sitePath } from '../lib/urls';
+interface Props { title?: string; description?: string; home?: boolean }
+const { title = 'Sai Keerthan — Computer Science & AI', description = 'Computer science, AI, and hardware projects from my time at Nanyang Polytechnic.', home = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const social = new URL(sitePath('portfolio-preview.jpg'), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f1eddf" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:alt" content="Made by Sai — a cobalt typographic sculpture spelling LOOK." />
+    <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" />
+    <title>{title}</title>
+    {home && <script is:inline>
+      try {
+        const nav = performance.getEntriesByType('navigation')[0];
+        if (!location.hash && nav?.type !== 'back_forward' && !sessionStorage.getItem('sai.entrance.v1')
+            && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.dataset.entrancePending = '';
+          // If the module cannot load, the server-rendered page is still reachable.
+          setTimeout(() => { delete document.documentElement.dataset.entrancePending; }, 4500);
+        }
+      } catch { /* Storage may be unavailable in private browsing. */ }
+    </script>}
+  </head>
+  <body>
+    <a class="skip-link" href={home ? '#about' : '#main'}>Skip to content</a>
+    <slot />
+    <script>
+      import { initGalleries } from '../scripts/gallery';
+      initGalleries(document);
+    </script>
+  </body>
+</html>

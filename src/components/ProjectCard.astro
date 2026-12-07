@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { projectUrl, projectYear, type Project } from '../lib/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+const { title, card, cover, summary, category } = project.data;
+---
+<a class="pf-card" id={project.id} data-project-link href={projectUrl(project.id)} aria-label={`Learn more about ${title}`}>
+  <span class="pf-card-copy">
+    <span class="pf-project-meta">{category} · {projectYear(project)}</span>
+    <strong>{title}</strong>
+    <span class="pf-blurb">{card?.description || summary}</span>
+  </span>
+  <span class="pf-art"><Image src={card?.image ?? cover.src} widths={[320, 560, 880]} sizes="(max-width: 520px) 82vw, (max-width: 1440px) 38vw, 530px" format="webp" alt="" loading="lazy" /></span>
+  <span class="pf-open-mark" aria-hidden="true">+</span>
+</a>

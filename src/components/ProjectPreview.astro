@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, projectUrl, type Project } from '../lib/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+const { preview, cover, summary, title, category, date } = project.data;
+---
+<template data-project-preview>
+  <article class="preview-grid" data-title={title}>
+    <p class="pf-detail-meta">{category} · {formatDate(date)}</p>
+    <h2 id="preview-title">{title}</h2>
+    <p class="pf-detail-intro">{preview?.intro ?? summary}</p>
+    <figure>
+      <Image src={preview?.image ?? cover.src} widths={[320, 560, 880]} sizes="(max-width:610px) 80vw, 370px" format="webp" alt={preview?.alt ?? cover.alt} />
+      <figcaption>{preview?.caption ?? cover.caption}</figcaption>
+    </figure>
+    {preview && <><h3>{preview.heading}</h3><p>{preview.body}</p></>}
+    <a class="full-story" href={projectUrl(project.id)}>Read full project <span aria-hidden="true">→</span></a>
+  </article>
+</template>

@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import { formatDate, type Project } from '../lib/projects';
+import Tags from './Tags.astro';
+import Gallery from './Gallery.astro';
+interface Props { project: Project }
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<article class="project-detail" data-project-detail data-title={project.data.title}>
+  <header class="detail-heading">
+    <h1 id="detail-title">{project.data.title}</h1>
+    <p class="detail-meta"><time datetime={project.data.date}>{formatDate(project.data.date)}</time><span aria-hidden="true"> · </span>{project.data.category}</p>
+    <Tags tags={project.data.tags} />
+  </header>
+  <Gallery project={project} />
+  <div class="prose"><Content /></div>
+  {project.data.links.length > 0 && <nav class="project-resources" aria-label="Project resources">
+    {project.data.links.map(link => <a class="text-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>)}
+  </nav>}
+</article>

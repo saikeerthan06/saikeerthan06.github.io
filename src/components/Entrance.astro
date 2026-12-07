@@ -1,0 +1,89 @@
+---
+import front from '../assets/made-you.webp';
+import side from '../assets/look.webp';
+---
+<div class="backdrop" aria-hidden="true"></div>
+<div class="foyer">
+  <div class="float-panel">
+    <div class="hero-stage">
+      <img class="still-front" width={front.width} height={front.height} src={front.src} alt="A cobalt sculpture spelling MADE YOU" />
+      <img class="still-side" width={side.width} height={side.height} src={side.src} alt="The sculpture spells LOOK" />
+      <canvas hidden role="img" aria-label="A cobalt sculpture spelling MADE YOU"></canvas>
+    </div>
+    <div class="byline-slot"><button class="turn" type="button" aria-controls="portfolio-sections">Turn me <span class="turn-mark" aria-hidden="true">↻</span></button></div>
+  </div>
+</div>
+<button hidden class="replay" type="button">Replay entrance</button>
+<div class="fold"><div class="page-sheet">
+  <p class="signature">Made by Sai</p>
+  <div id="portfolio-sections"><slot /></div>
+</div></div>
+<p class="sr-only" role="status" data-entrance-status></p>
+<script>
+  import { initEntrance } from '../scripts/entrance';
+  const root = document.querySelector<HTMLElement>('.portfolio');
+  if (root) initEntrance(root);
+</script>
+
+<style is:global>
+  .backdrop {
+    position: absolute; inset: 0; pointer-events: none; z-index: -1;
+    opacity: var(--surface-depth);
+    background: radial-gradient(ellipse at 28% 8%, #e1ded0 0%, #cfcdbe 58%, #bcbcae 100%);
+  }
+  .foyer { position: relative; z-index: 1; height: clamp(282px, 52cqw, 500px); pointer-events: none; }
+  .float-panel {
+    position: absolute; left: 6%; width: 88%; top: var(--panel-top,var(--gutter));
+    transform-origin: 50% 25%; isolation: isolate; pointer-events: auto;
+    padding: 8px 2.4% 0;
+  }
+  .float-panel::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 7px;
+    background: radial-gradient(ellipse at 40% 28%, #fbf7eb, #f0ebdd 82%);
+    border: 1px solid #fff9e9; opacity: var(--surface-depth);
+    box-shadow: 0 23px 36px -14px #45433163, 0 3px 10px #4543312b, inset 0 -1px #c8c3b3;
+  }
+  .hero-stage { height: clamp(150px, 31.5cqw, 290px); }
+  .hero-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+  .hero-stage canvas:active { cursor: grabbing; }
+  .portfolio:is([data-phase="holding"],[data-phase="revealing"],[data-phase="revealed"]) canvas { cursor: default; }
+  .portfolio:is([data-phase="revealing"],[data-phase="revealed"]) .float-panel { pointer-events: none; }
+  .byline-slot { height: 60px; display: grid; place-items: start center; }
+  .turn {
+    align-items: center; display: inline-flex; gap: 9px; padding: 9px 15px;
+    min-height: 44px; border: 1px solid #888676; border-radius: 30px;
+    font-size: 14px; background: transparent;
+  }
+  .turn:hover { background: #e8e4d5; }
+  .turn .turn-mark { font-size: 19px; line-height: 1; }
+  .signature {
+    margin: 0; padding: 0 0 clamp(20px, 3cqw, 32px); text-align: center;
+    font: italic 400 clamp(27px, 4.4cqw, 40px)/1.2 Baskerville, "Times New Roman", serif;
+    letter-spacing: -.055em; color: var(--ink);
+  }
+.replay {
+  display: none; position: absolute; right: 5.7%; top: 8px; z-index: 2;
+  min-height: 44px; padding: 7px 0 7px 8px; border: 0; background: transparent;
+  color: #56584d; font: 12px/1.4 var(--sans);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.portfolio[data-phase="revealed"] .replay { display: block; }
+.portfolio {--gutter:clamp(21px,5cqw,48px);--surface-depth:0;}
+.hero-stage {position:relative;}
+.hero-stage img,.hero-stage canvas {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.hero-stage .still-front,.portfolio[data-phase="revealed"] .turn {display:none;}
+.portfolio[data-phase="revealed"] .float-panel {transform:scale(.702) translateY(-24px);}
+.portfolio[data-phase="revealed"] .foyer {height:clamp(136px,27cqw,255px);}
+.fold {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;}
+.page-sheet {min-width:0;min-height:0;overflow:clip;}
+[data-entrance-pending] .foyer {height:100svh!important;}
+[data-entrance-pending] .float-panel {top:50%;transform:translateY(-50%)!important;}
+[data-entrance-pending] .portfolio {--surface-depth:1;}
+[data-entrance-pending] .hero-stage .still-front,[data-entrance-pending] .turn {display:inline-flex!important;}
+[data-entrance-pending] :is(.fold,.still-side,.replay) {display:none!important;}
+.portfolio[data-phase="idle"] .still-side,.portfolio[data-phase="turning"] .still-side {display:none;}
+.portfolio[data-phase="idle"] .still-front,.portfolio[data-phase="turning"] .still-front {display:block;}
+.portfolio[data-rendering] .hero-stage img {visibility:hidden;}
+.portfolio:is([data-phase="holding"],[data-phase="revealing"]) .turn {visibility:hidden;}
+@media(max-width:510px){.byline-slot{height:55px;}}
+</style>

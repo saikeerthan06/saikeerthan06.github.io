@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import { activities } from '../data/activities';
+---
+<section id="activities" class="pf-album" aria-labelledby="activities-title">
+  <div class="pf-album-copy">
+    <h2 id="activities-title">Experience &amp; Activities</h2>
+    <p>I like getting to the first test. With EZ-Lock, that meant trying a mechanism I could hold in my hands. On our team’s training platform, it meant following a dataset from upload to prediction.</p>
+  </div>
+  <figure class="pf-album-figure" aria-label="Activity photo album">
+    <div class="pf-album-mount">
+      {activities.map((item, i) => <Image class:list={['pf-album-photo', { 'pf-album-screen': item.fit === 'contain' }]} hidden={i !== 0} src={item.image} widths={[360, 640, 900]} sizes="(max-width:570px) 89vw, 46vw" loading="lazy" format="webp" alt={item.alt} data-caption={item.caption} draggable="false" />)}
+    </div>
+    <figcaption>
+      <div class="pf-album-caption-head"><span>Project images · gallery preview</span>
+        <div class="pf-album-controls" hidden>
+          <button type="button" aria-label="Previous photo">←</button>
+          <span class="pf-album-count" aria-hidden="true">1 / {activities.length}</span>
+          <button type="button" aria-label="Next photo">→</button>
+        </div>
+      </div>
+      <p class="pf-album-caption" aria-live="polite">{activities[0]!.caption}</p>
+    </figcaption>
+  </figure>
+</section>
+<script>
+  const album = document.querySelector<HTMLElement>('.pf-album')!;
+  const mount = album.querySelector<HTMLElement>('.pf-album-mount')!;
+  const photos = Array.from(mount.querySelectorAll('img'));
+  const controls = album.querySelector<HTMLElement>('.pf-album-controls')!;
+  const caption = album.querySelector<HTMLElement>('.pf-album-caption')!;
+  const count = album.querySelector<HTMLElement>('.pf-album-count')!;
+  let active = 0;
+  function move(step: number) {
+    active = (active + step + photos.length) % photos.length;
+    photos.forEach((photo, index) => { photo.hidden = index !== active; });
+    caption.textContent = photos[active]!.dataset.caption ?? '';
+    count.textContent = `${active + 1} / ${photos.length}`;
+  }
+  const buttons = controls.querySelectorAll('button');
+  buttons[0]?.addEventListener('click', () => move(-1));
+  buttons[1]?.addEventListener('click', () => move(1));
+  controls.hidden = photos.length <= 1;
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  let start: {id:number; x:number; y:number} | null = null;
+  mount.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    start = {id:event.pointerId,x:event.clientX,y:event.clientY}; mount.setPointerCapture(event.pointerId);
+  });
+  mount.addEventListener('pointerup', event => {
+    if (!start || start.id !== event.pointerId) return;
+    const dx=event.clientX-start.x, dy=event.clientY-start.y;
+    if (Math.abs(dx)>35 && Math.abs(dx)>Math.abs(dy)*1.25) move(dx<0 ? 1 : -1);
+    start=null;
+  });
+  mount.addEventListener('lostpointercapture', () => { start=null; });
+</script>
+
+<style is:global>
+.pf-album {
+  display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center; column-gap: clamp(22px, 5.6cqw, 58px);
+  margin: 0 5.7%; padding: clamp(32px, 5.5cqw, 58px) 0;
+  border-top: 1px solid var(--rule); color: var(--ink);
+}
+.pf-album-copy h2 {
+  font: 400 clamp(31px, 5cqw, 54px)/1.04 var(--serif);
+  letter-spacing: -.055em; margin: 0 0 14px; color: inherit;
+}
+.pf-album-copy p {
+  font: 400 clamp(14px, 1.8cqw, 17px)/1.55 var(--sans);
+  margin: 0; color: #41443b; max-width: 38ch;
+}
+.pf-album-figure { margin: 0; min-width: 0; }
+.pf-album-mount {
+  background: #e1ddcf; margin: 0; aspect-ratio: 1.50; touch-action: pan-y;
+}
+.pf-album-photo {
+  display: block; inline-size: 100%; block-size: 100%; max-inline-size: none;
+  object-fit: cover; user-select: none;
+}
+.pf-album-photo[hidden] { display: none; }
+.pf-album-photo.pf-album-screen { object-fit: contain; background: #dad8cf; }
+.pf-album-caption-head {
+  display: flex; justify-content: space-between; gap: 6px 10px; align-items: center; flex-wrap: wrap;
+  padding-top: 3px; color: #53564b;
+  font: 11px/1.35 ui-monospace, monospace;
+}
+.pf-album-controls { display: flex; align-items: center; gap: 3px; }
+.pf-album-controls button {
+  display: grid; place-items: center; min-width: 32px; min-height: 38px; border: 0;
+  background: transparent; color: #33362d; font: 18px/1 Arial, sans-serif;
+}
+.pf-album-controls button:hover { color: #344ac2; }
+.pf-album-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pf-album-caption {
+  font: 400 clamp(16px, 2cqw, 19px)/1.35 var(--serif);
+  color: #2e312a; margin: 0; min-height: 2.7em;
+}
+@container (max-width: 570px) {
+  .pf-album { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+  .pf-album-copy p { max-width: none; }
+}
+@media (pointer: coarse) {
+  .pf-album-controls button { min-width: 44px; min-height: 44px; }
+}
+</style>

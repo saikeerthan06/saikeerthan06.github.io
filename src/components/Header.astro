@@ -1,0 +1,13 @@
+---
+import { sitePath } from '../lib/urls';
+const { home = false } = Astro.props;
+const anchor = (id: string) => `${home ? '' : sitePath()}#${id}`;
+---
+<header class="site-header page-width">
+  <a class="wordmark" href={sitePath()} aria-label="Sai Keerthan, home">Sai Keerthan</a>
+  <nav aria-label="Main navigation">
+    <a href={anchor('work')}>Work</a>
+    <a href={anchor('about')}>About</a>
+    <a href={anchor('contact')}>Contact</a>
+  </nav>
+</header>

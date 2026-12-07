@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<section class="gallery" data-gallery aria-label={`${project.data.title} screenshots`}>
+  <div class="gallery-images">
+    {project.data.gallery.map((item, index) => (
+      <figure data-gallery-slide id={`gallery-${project.id}-${index}`}>
+        <div class="gallery-image-stage">
+          <div class:list={['gallery-image-frame', { 'safeplant-window': project.id === 'safeplant-flora' && index === 0 }]}>
+            <Image src={item.src} alt={item.alt} width={1400} widths={[480, 800, 1400]} sizes="(max-width: 899px) 90vw, 820px" format="webp" loading={index === 0 ? 'eager' : 'lazy'} />
+          </div>
+        </div>
+        <figcaption class="gallery-caption"><span>{item.caption}</span><a class="text-link" href={item.src.src} target="_blank" rel="noopener noreferrer">Full image <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="gallery-controls" data-gallery-controls hidden>
+    <p class="gallery-label">Project screenshots</p>
+    <div class="gallery-thumbnails" role="group" aria-label="Choose a screenshot">
+      {project.data.gallery.map((item, index) => (
+        <button type="button" data-gallery-button={index} aria-label={`Show screenshot ${index + 1}: ${item.caption}`} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={`gallery-${project.id}-${index}`}>
+          <Image src={item.src} alt="" width={120} format="webp" loading="lazy" />
+        </button>
+      ))}
+    </div>
+    <span class="sr-only" role="status" data-gallery-status></span>
+  </div>
+</section>

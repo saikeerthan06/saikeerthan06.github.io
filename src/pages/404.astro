@@ -1,0 +1,9 @@
+---
+import { sitePath } from '../lib/urls';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="Page not found — Sai Keerthan">
+  <Header />
+  <main id="main" class="page-width not-found"><p class="section-label">404</p><h1>This page isn’t here.</h1><p>You can find my projects back on the homepage.</p><a href={sitePath()} class="button">Back to my work</a></main>
+</Base>

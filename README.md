@@ -1,0 +1,30 @@
+# Sai Keerthan’s portfolio
+
+A static Astro portfolio with an interactive typographic sculpture, four projects, a manual activity album and contact details. The [approved interactive design](docs/portfolio-design-v1.html) is the visual reference.
+
+## Local development
+
+Use Node 24.10.0 and pnpm 11.8.0. Install with `pnpm install --frozen-lockfile`, then run `pnpm dev`.
+
+```sh
+pnpm check
+pnpm build
+pnpm exec playwright install chromium firefox webkit
+pnpm test:e2e
+```
+
+The browser suite serves the production build on port 4322. It covers desktop Chromium, Firefox and WebKit, an iPhone viewport in WebKit, and a tablet viewport. To test a repository subpath, set `SITE_BASE=/portfolio/` for both the build and the tests. Use `pnpm preview` to inspect the output interactively.
+
+## Editing the portfolio
+
+- Edit the introduction and contact links in `src/pages/index.astro`. The portrait and project artwork live in `src/assets/`.
+- Each file in `src/content/projects/` supplies the card, preview dialog and standalone detail page for one project. Its filename is its URL slug. Use `order` for the homepage position, `card` for the cover treatment and short description, and `preview` for the compact case study. The Markdown body and gallery appear at the standalone URL.
+- Edit the ordered photos, captions and alt text together in `src/data/activities.ts`. The album currently uses labelled project images. Update the label in `ActivityAlbum.astro` when substituting event photographs.
+- The entrance controller manages dragging, focus, timing and session storage. The renderer draws the sculpture at a given angle. **Replay entrance** repeats the first visit. Reduced motion, direct section links and graphics failure all lead to the settled portfolio.
+- More information about the artwork and project descriptions is in [the source notes](docs/content-sources.md).
+
+## GitHub Pages
+
+The [release workflow](.github/workflows/pages.yml) checks the source, builds once, serves that output to Playwright, and deploys the tested directory from `main`. Select **GitHub Actions** as the repository’s Pages source. Pull requests run the same checks. Failed browser runs retain their reports for seven days.
+
+The workflow derives `SITE_ORIGIN` and `SITE_BASE` from the repository. An account site is served at the root and a project site under its repository name. The canonical URL and preview image use those settings. Update `public/portfolio-preview.jpg` to change the social sharing image.

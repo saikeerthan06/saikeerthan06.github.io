@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Entrance from '../components/Entrance.astro';
+import ProjectCarousel from '../components/ProjectCarousel.astro';
+import ProjectDialog from '../components/ProjectDialog.astro';
+import ActivityAlbum from '../components/ActivityAlbum.astro';
+import portrait from '../assets/portrait.jpeg';
+import { getProjects } from '../lib/projects';
+const projects = await getProjects();
+---
+<Base home>
+  <main id="main" class="portfolio" data-phase="revealed">
+    <Entrance>
+      <section class="pf-about" id="about" aria-labelledby="about-title">
+        <div class="pf-about-copy">
+          <h2 id="about-title" tabindex="-1">About</h2>
+          <h1 class="pf-name">Sai Keerthan</h1>
+          <p class="pf-bio">I’m interested in computer science and AI. At Nanyang Polytechnic, I worked on projects ranging from an Arduino parcel lock to a desktop app that identifies plant diseases from a leaf photo.</p>
+        </div>
+        <Image class="pf-portrait" src={portrait} alt="Sai Keerthan seated at a table in a grey jacket." widths={[200, 320, 640]} width={640} sizes="(max-width:510px) 30vw,315px" format="webp" />
+      </section>
+      <ProjectCarousel projects={projects} />
+      <ActivityAlbum />
+      <footer class="pf-contact" id="contact">
+        <div><h2>Contact</h2><a class="pf-mail" href="mailto:sai.keerthan01@gmail.com">sai.keerthan01@gmail.com</a></div>
+        <nav aria-label="Social profiles"><a href="https://www.linkedin.com/in/sai-keerthan-satini-2b37b6305/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/saikeerthan06" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+      </footer>
+    </Entrance>
+  </main>
+  <ProjectDialog />
+</Base>
+
+<style is:global>
+.pf-about {
+  display: grid; grid-template-columns: minmax(0,1.13fr) minmax(0,.87fr);
+  grid-template-areas: "copy portrait"; align-items: center; column-gap: 7.5%;
+  margin: 0 5.7%; padding: clamp(27px,4.5cqw,50px) 0 clamp(34px,5.6cqw,62px); border-top: 1px solid var(--rule);
+}
+.pf-about-copy { grid-area: copy; }
+.pf-about h2 {
+  margin: 0 0 clamp(9px,1.6cqw,18px); color: #4c5045;
+  font: 500 13px/1.4 var(--sans);
+}
+.pf-name {
+  margin: 0 0 14px; color: var(--ink); font: 400 clamp(38px,6.7cqw,69px)/1.01 var(--serif);
+  letter-spacing: -.065em;
+}
+.pf-bio {
+  margin: 0; max-width: 37ch; color: #41443b;
+  font: 400 clamp(15px,1.8cqw,18px)/1.55 var(--sans);
+}
+.pf-portrait {
+  display: block; grid-area: portrait; justify-self: end; width: min(100%,315px);
+  aspect-ratio: 1.06; height: auto; object-fit: cover; object-position: center 40%; border-radius: 4px;
+}
+.pf-contact {
+  margin: 0 5.7%; padding: clamp(28px,4.5cqw,48px) 0;
+  border-top: 1px solid var(--rule); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 22px; flex-wrap: wrap;
+}
+.pf-contact h2 {
+  margin: 0 0 8px; font: 400 clamp(27px,3.8cqw,40px)/1.1 var(--serif);
+  letter-spacing: -.045em; color: inherit;
+}
+.pf-contact a {
+  display: inline-flex; align-items: center; min-height: 40px; color: inherit;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #848778;
+}
+.pf-contact a:hover {color:#323fa1; text-decoration-color:currentColor;}
+.pf-contact .pf-mail { font: 400 clamp(16px,2.1cqw,22px)/1.4 var(--sans); }
+.pf-contact nav { display:flex; gap:18px; font-size:14px; }
+@container(max-width:510px) {
+  .pf-about {grid-template-columns:minmax(0,1fr) 34%; grid-template-areas:"label portrait" "name portrait" "bio bio"; column-gap:4%; align-items: end; row-gap: 0;}
+  .pf-about-copy {display:contents;}
+  .pf-about h2 {grid-area:label;margin:0 0 4px;}
+  .pf-name {grid-area:name;align-self:start;margin:0;font-size:clamp(31px,9.5cqw,46px);}
+  .pf-portrait {aspect-ratio:4/5;}
+  .pf-bio {grid-area:bio;margin-top:17px;max-width:none;}
+}
+@media(pointer:coarse) {
+  .pf-contact a {min-height:44px;}
+}
+
+</style>

@@ -1,0 +1,91 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../lib/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<section class="pf-projects" id="work" aria-labelledby="work-title">
+  <h2 class="pf-work-title" id="work-title">Projects</h2>
+  <div class="pf-rail" data-project-rail role="group" aria-label="Project gallery">
+    {projects.map(project => <ProjectCard project={project} />)}
+  </div>
+  <div class="pf-rail-controls" hidden>
+    <button type="button" aria-label="Previous projects" disabled><span aria-hidden="true">‹</span></button>
+    <button type="button" aria-label="Next projects"><span aria-hidden="true">›</span></button>
+  </div>
+</section>
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-project-rail]')!;
+  const controls = document.querySelector<HTMLElement>('.pf-rail-controls')!;
+  const [prev, next] = Array.from(controls.querySelectorAll('button')) as [HTMLButtonElement, HTMLButtonElement];
+  const cards = Array.from(rail.querySelectorAll('a'));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function update() {
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+  }
+  function offsets() {
+    const start = cards[0]?.getBoundingClientRect().left ?? 0;
+    return cards.map(card => Math.min(rail.scrollWidth - rail.clientWidth, card.getBoundingClientRect().left - start));
+  }
+  function move(forward: boolean) {
+    const stops = offsets();
+    const target = forward ? stops.find(x => x > rail.scrollLeft + 3) : stops.reverse().find(x => x < rail.scrollLeft - 3);
+    if (target !== undefined) rail.scrollTo({left: target, behavior: motion.matches ? 'instant' : 'smooth'});
+  }
+  next.addEventListener('click', () => move(true));
+  prev.addEventListener('click', () => move(false));
+  rail.addEventListener('keydown', event => {
+    if (!(event.target instanceof HTMLAnchorElement) || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const index = Math.max(0, Math.min(cards.length - 1, cards.indexOf(event.target) + (event.key === 'ArrowLeft' ? -1 : 1)));
+    cards[index]?.focus({preventScroll:true});
+    rail.scrollTo({left:offsets()[index],behavior:motion.matches ? 'instant':'smooth'});
+  });
+  controls.hidden = false;
+  rail.addEventListener('scroll', update, {passive:true});
+  new ResizeObserver(update).observe(rail);
+  update();
+</script>
+
+<style is:global>
+.pf-projects { --rail-pad:6%; --rail-gap:clamp(12px,2cqw,21px); padding:clamp(30px,6.5cqw,64px) 0 clamp(20px,4cqw,42px); }
+.pf-work-title { margin:0 var(--rail-pad) 20px; color:var(--ink); font:400 clamp(36px,6cqw,58px)/1.03 var(--serif); letter-spacing:-.055em; }
+.pf-rail { display:flex; align-items:stretch; width:100%; gap:var(--rail-gap); overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-padding-inline:var(--rail-pad); scrollbar-width:none; padding:4px var(--rail-pad); }
+.pf-rail::-webkit-scrollbar { display:none; }
+.pf-card { text-decoration:none; position:relative; display:flex; flex:0 0 41%; min-width:0; flex-direction:column; justify-content:space-between; gap:16px; scroll-snap-align:start; text-align:left; padding:0; border:0; border-radius:clamp(15px,2.6cqw,24px); overflow:hidden; line-height:1.35; color:var(--ink); background:var(--tile); isolation:isolate; }
+.pf-card:focus-visible { outline:3px solid #344ac2; outline-offset:1px; }
+.pf-card-copy { display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:clamp(17px,2.9cqw,30px) clamp(16px,2.8cqw,28px) 0; }
+.pf-project-meta,.pf-detail-meta { font:500 11px/1.45 var(--sans); letter-spacing:.035em; }
+.pf-card strong { font:600 clamp(21px,3.15cqw,33px)/1.04 var(--sans); letter-spacing:-.055em; }
+.pf-blurb { font:400 clamp(13px,1.8cqw,16px)/1.33 var(--sans); max-width:27ch; }
+.pf-art { display:block; width:100%; height:clamp(135px,23cqw,242px); position:relative; overflow:hidden; }
+.pf-art img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .26s ease-out; }
+#ez-lock { --tile:#f0c3ac; }
+#safeplant-flora { --tile:#ccdab1; }
+#ml-training-platform { --tile:#c6d9e5; }
+#parkinsons-classification { --tile:#d7cce2; }
+#ez-lock .pf-art img { object-position:50% 57%; }
+#safeplant-flora .pf-art img { object-position:42% center; }
+#ml-training-platform .pf-art { background:#92adc0; }
+#ml-training-platform .pf-art img { width:108%; height:110%; object-position:48% center; transform:translate(7%,9%); border-radius:8px 0 0; box-shadow:-3px 3px 9px #29455350; }
+#parkinsons-classification .pf-art { background:#beaed1; }
+#parkinsons-classification .pf-art img { mix-blend-mode:multiply; object-position:center 10%; }
+.pf-open-mark { position:absolute; bottom:13px; right:13px; display:grid; width:32px; height:32px; place-items:center; border-radius:50%; background:#fbf8f0; color:#262921; font:20px/1 var(--sans); }
+.pf-rail-controls { display:flex; justify-content:flex-end; gap:5px; margin:8px var(--rail-pad) 0; }
+.pf-rail-controls button { display:grid; place-items:center; width:44px; height:44px; border:0; padding:0; background:transparent; color:#32352e; }
+.pf-rail-controls button span { display:grid; place-items:center; width:33px; height:33px; border-radius:50%; background:#e0ddcf; font:27px/.9 Arial,sans-serif; padding-bottom:3px; }
+.pf-rail-controls button:disabled { opacity:.35; }
+@container (max-width:520px) {
+  .pf-card { flex-basis:92%; gap:15px; }
+  .pf-work-title { margin-bottom:15px; }
+  .pf-art { height:clamp(148px,44cqw,230px); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .pf-card:not(#ml-training-platform):hover .pf-art img { transform:scale(1.035); }
+  #ml-training-platform:hover .pf-art img { transform:translate(5%,7%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pf-art img { transition:none; }
+}
+</style>

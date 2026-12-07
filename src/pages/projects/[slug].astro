@@ -1,0 +1,22 @@
+---
+import { sitePath } from '../../lib/urls';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { getProjects, type Project } from '../../lib/projects';
+export async function getStaticPaths() {
+  return (await getProjects()).map(project => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<Base title={`${project.data.title} — Sai Keerthan`} description={project.data.summary}>
+  <Header />
+  <main id="main" class="standalone-project">
+    <a class="back-link text-link" href={sitePath(`#${project.id}`)}><span aria-hidden="true">← </span>Back to selected work</a>
+    <ProjectDetail project={project} />
+    <ProjectPreview project={project} />
+    <a class="back-link text-link" href={sitePath(`#${project.id}`)}><span aria-hidden="true">← </span>Back to selected work</a>
+  </main>
+</Base>
