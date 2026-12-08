@@ -16,7 +16,10 @@ const { preview, cover, summary, title, category, date } = project.data;
       <figcaption>{preview?.caption ?? cover.caption}</figcaption>
     </figure>
     {preview && <><h3>{preview.heading}</h3><p>{preview.body}</p></>}
-    <a class="full-story" href={projectUrl(project.id)}>Read full project <span aria-hidden="true">→</span></a>
+    {project.id === 'iot-weather-station'
+      ? <a class="full-story" href={projectUrl(project.id) + '#recorded-readings'}>Explore the readings <span aria-hidden="true">→</span></a>
+      : <a class="full-story" href={projectUrl(project.id)}>Read full project <span aria-hidden="true">→</span></a>}
     {project.data.presentation && <a class="full-story" href={sitePath(project.data.presentation)}>View presentation and demos</a>}
+    {project.data.walkthrough && <a class="full-story" href={projectUrl(project.id) + '#project-walkthrough'}>Watch the walkthrough <span aria-hidden="true">→</span></a>}
   </article>
 </template>

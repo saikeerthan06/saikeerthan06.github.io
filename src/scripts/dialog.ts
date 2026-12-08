@@ -6,6 +6,7 @@ export function initProjectDialog() {
   if (!dialog || !content || !closeButton || typeof dialog.showModal !== 'function') return;
 
   const homeTitle = document.title;
+  const homeUrl = location.href;
   const originalScrollRestoration = history.scrollRestoration;
   const cache = new Map<string, HTMLElement>();
   let opener: HTMLAnchorElement | null = null;
@@ -141,6 +142,18 @@ export function initProjectDialog() {
     }
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  // The preview borrows the project's URL. A fragment link must load the real
+  // project document before the browser can scroll to that section.
+  dialog.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+    if (link?.hash && link.origin === location.origin && link.pathname === location.pathname && !link.target) {
+      event.preventDefault();
+      const destination = link.href;
+      history.replaceState(null, '', homeUrl);
+      location.replace(destination);
+    }
+  });
   let pointerStartedOnBackdrop = false;
   dialog.addEventListener('pointerdown', event => { pointerStartedOnBackdrop = event.target === dialog; });
   dialog.addEventListener('click', event => {

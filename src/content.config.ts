@@ -27,6 +27,11 @@ const projects = defineCollection({
       gallery: z.array(screenshot).min(1),
       links: z.array(z.object({ label: z.string().min(1), url: z.url() })).default([]),
       presentation: z.string().min(1).optional(),
+      walkthrough: z.object({
+        src: z.string().min(1),
+        poster: z.string().min(1),
+        caption: z.string().min(1),
+      }).optional(),
     });
   },
 });

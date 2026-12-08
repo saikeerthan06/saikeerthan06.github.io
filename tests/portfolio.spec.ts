@@ -6,6 +6,7 @@ const slugs = [
   "safeplant-flora",
   "ml-training-platform",
   "parkinsons-classification",
+  "iot-weather-station",
 ];
 const rail = (page: Page) => page.locator("[data-project-rail]");
 const offset = (page: Page) => rail(page).evaluate((el) => el.scrollLeft);
@@ -340,4 +341,41 @@ test("sharing metadata, favicon and missing page respect the deployment path", a
   expect(result?.status()).toBe(404);
   await page.getByRole("link", { name: "Back to my work" }).click();
   await expect(page).toHaveURL(baseURL!);
+});
+
+test("weather project opens its recorded chart and works offline", async ({ page, context, isMobile }) => {
+  const path = "projects/iot-weather-station/";
+  const weatherRequests: string[] = [];
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.startsWith("/api/")) weatherRequests.push(request.url());
+  });
+  await page.goto("./#work");
+  await page.getByRole("link", { name: "Learn more about IoT Weather Station" }).click();
+  await dialog(page).getByRole("link", { name: "Explore the readings" }).click();
+  await expect(page).toHaveURL(new RegExp(path + "#recorded-readings$"));
+  const panel = page.locator("#recorded-readings");
+  await expect(panel.getByRole("heading", { name: "Recorded station readings" })).toBeInViewport();
+  await expect(page.getByRole("link", { name: /View code on GitHub/ })).toHaveAttribute(
+    "href", "https://github.com/saikeerthan06/IoT_Weather_Station"
+  );
+  await page.reload();
+  const slider = panel.getByRole("slider", { name: "Inspect time" });
+  await expect(slider).toHaveAttribute("aria-valuetext", "00:01:14, 39 °C");
+  await context.setOffline(true);
+  await panel.getByText("Humidity", { exact: true }).click();
+  await slider.focus();
+  await slider.press("End");
+  await expect(slider).toHaveAttribute("aria-valuetext", "23:56:14, 51 %");
+  await slider.press("ArrowLeft");
+  await expect(slider).toHaveValue("286");
+  await panel.getByText("Pressure", { exact: true }).click();
+  const plot = panel.locator(".plot:visible");
+  if (isMobile) await plot.tap();
+  else await plot.hover();
+  await expect(slider).toHaveAttribute("aria-valuetext", /^(11:56:14, 1018\.864|12:01:14, 1018\.805) hPa$/);
+  await panel.getByText("View all 288 readings").click();
+  const rows = panel.locator("tbody tr");
+  await expect(rows).toHaveCount(288);
+  await expect(rows.last().locator("td").last()).toHaveText("1017.895");
+  expect(weatherRequests).toEqual([]);
 });

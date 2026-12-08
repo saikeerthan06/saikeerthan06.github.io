@@ -4,6 +4,7 @@ The content was adapted from Sai’s existing portfolio and checked against cach
 
 | Project | Source | Editorial notes |
 | --- | --- | --- |
+| IoT Weather Station | [Project at bc3e249](https://github.com/saikeerthan06/IoT_Weather_Station/tree/bc3e249) | February 2026. Sai confirmed responsibility for the hardware, collection, backend, dashboard, and forecasting. The chart and both dashboard captures use all 288 records dated 31 January 2026 in `model-training/datasets/official_historical_ui.csv`, in timestamp order. |
 | SafePlant+ & Flora | https://saikeerthan01.wixsite.com/portfolio/portfolio-collections/my-portfolio/computer-vision-project | February 2025. Personal contributions documented: preliminary MobileNetV3 Small development and PyQt6 application development. Mobile support and additional classes are future ideas. |
 | ML training platform | https://saikeerthan01.wixsite.com/portfolio/portfolio-collections/my-portfolio/application-development | August 2025. Group scope is documented; an individual role is not. Copy describes the group project without inventing a personal contribution. |
 | Parkinson’s classification | https://saikeerthan01.wixsite.com/portfolio/portfolio-collections/my-portfolio/project-title-5 | August 2024. Vocal-frequency data, decision trees, random forest, EDA, and GridSearchCV. Educational project, not clinical validation. |

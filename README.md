@@ -1,6 +1,6 @@
 # Sai Keerthan’s portfolio
 
-A static Astro portfolio with an interactive typographic sculpture, four projects, a manual activity album and contact details. The [approved interactive design](docs/portfolio-design-v1.html) is the visual reference.
+A static Astro portfolio with an interactive typographic sculpture, five projects, a manual activity album and contact details. The [approved interactive design](docs/portfolio-design-v1.html) is the visual reference.
 
 ## Local development
 

@@ -1,0 +1,138 @@
+---
+import readings from '../data/weather-2026-01-31.json';
+
+const metrics = [
+  { key: 'temperature', label: 'Temperature', unit: '°C' },
+  { key: 'humidity', label: 'Humidity', unit: '%' },
+  { key: 'pressure', label: 'Pressure', unit: 'hPa' },
+] as const;
+const first = readings[0]!;
+function dayFraction(time: string) {
+  const [hours = 0, minutes = 0, seconds = 0] = time.split(':').map(Number);
+  return (hours * 3600 + minutes * 60 + seconds) / 86400;
+}
+const series = metrics.map(metric => {
+  const values = readings.map(r => r[metric.key]);
+  const low = Math.floor(Math.min(...values));
+  const high = Math.ceil(Math.max(...values));
+  const points = readings.map((r, i) => {
+    const x = dayFraction(r.time) * 100;
+    const y = 100 * (high - values[i]!) / (high - low);
+    return x.toFixed(4) + ',' + y.toFixed(4);
+  }).join(' ');
+  return { ...metric, points, low, high };
+});
+---
+<section id="recorded-readings" aria-labelledby="readings-title">
+  <h2 id="readings-title">Recorded station readings</h2>
+  <p class="dateline">Nanyang Polytechnic · 31 January 2026 · Singapore time</p>
+  <div class="instrument" hidden>
+    <fieldset>
+      <legend class="sr-only">Measurement</legend>
+      {series.map((s, i) => <label><input type="radio" name="measurement" value={i} checked={i === 0} /><span>{s.label}</span></label>)}
+    </fieldset>
+    <div class="readout"><strong data-value>{first.temperature} °C</strong><time>{first.time}</time></div>
+    {series.map((s, i) => <div class="graph" data-unit={s.unit} hidden={i !== 0}>
+      <div class="scale" aria-hidden="true"><span>{s.high}</span><span>{(s.low + s.high) / 2}</span><span>{s.low}</span></div>
+      <div class="plot">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={s.label + ' across 31 January, in ' + s.unit}>
+          <polyline points={s.points} fill="none" stroke="currentColor" stroke-width="2.2" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="guide" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="hours" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+    </div>)}
+    <label class="scrub">Inspect time <input type="range" min="0" max={readings.length - 1} value="0" step="1" /></label>
+  </div>
+  <details>
+    <summary>View all {readings.length} readings</summary>
+    <div class="records" tabindex="0" role="region" aria-label="Scrollable station readings">
+      <table>
+        <caption class="sr-only">Station readings on 31 January 2026, Singapore time</caption>
+        <thead><tr><th scope="col">Time</th>{metrics.map(s => <th scope="col">{s.label} ({s.unit})</th>)}</tr></thead>
+        <tbody>{readings.map(r => <tr><th scope="row">{r.time}</th>{metrics.map(s => <td>{r[s.key]}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script>
+  function initReadings(panel: HTMLElement) {
+    const graphs = Array.from(panel.querySelectorAll<HTMLElement>('.graph'));
+    const rows = panel.querySelector('tbody')!.rows;
+    const slider = panel.querySelector<HTMLInputElement>('[type="range"]')!;
+    const value = panel.querySelector<HTMLElement>('[data-value]')!;
+    const time = panel.querySelector('time')!;
+    let metric = 0;
+
+    function select(index: number) {
+      const graph = graphs[metric]!;
+      const point = graph.querySelector('polyline')!.points.getItem(index);
+      const row = rows[index]!;
+      slider.value = String(index);
+      time.textContent = row.cells[0]!.textContent;
+      value.textContent = row.cells[metric + 1]!.textContent + ' ' + graph.dataset.unit;
+      slider.setAttribute('aria-valuetext', time.textContent + ', ' + value.textContent);
+      graph.style.setProperty('--x', point.x + '%');
+      graph.style.setProperty('--y', point.y + '%');
+    }
+
+    panel.querySelectorAll<HTMLInputElement>('[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        metric = Number(radio.value);
+        graphs.forEach((graph, i) => graph.hidden = i !== metric);
+        select(Number(slider.value));
+      });
+    });
+    slider.addEventListener('input', () => select(Number(slider.value)));
+    graphs.forEach(graph => {
+      const plot = graph.querySelector<HTMLElement>('.plot')!;
+      const points = plot.querySelector('polyline')!.points;
+      function inspect(event: PointerEvent) {
+        const bounds = plot.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width * 100;
+        let nearest = 0;
+        while (nearest < points.length - 1 && x > (points[nearest]!.x + points[nearest + 1]!.x) / 2) nearest++;
+        select(nearest);
+      }
+      plot.addEventListener('pointerdown', inspect);
+      plot.addEventListener('pointermove', inspect);
+    });
+    select(0);
+    panel.querySelector<HTMLElement>('.instrument')!.hidden = false;
+  }
+  const panel = document.getElementById('recorded-readings');
+  if (panel) initReadings(panel);
+</script>
+<style>
+  section { margin: 30px 0; scroll-margin: 24px; }
+  h2 { font-size: 24px; letter-spacing: -.03em; }
+  .dateline { margin: 4px 0 16px; color: var(--muted); }
+  .instrument { border: 1px solid var(--line); border-radius: 14px; padding: clamp(13px, 3vw, 26px); background: #f8f7ee; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+  fieldset label { position: relative; cursor: pointer; }
+  fieldset input { position: absolute; opacity: 0; }
+  fieldset span { display: block; padding: 6px 11px; font-size: 14px; border: 1px solid var(--line); border-radius: 20px; }
+  input:checked + span { background: #25584e; color: white; border-color: #25584e; }
+  input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .readout { display: flex; gap: 12px; align-items: baseline; margin-block: 14px; font-variant-numeric: tabular-nums; }
+  strong { font: 400 clamp(28px, 5vw, 42px)/1.1 var(--serif); }
+  time, .scale, .hours { color: var(--muted); }
+  .graph { display: grid; grid-template-columns: auto 1fr; gap: 5px 9px; }
+  .scale, .hours { font-size: 12px; display: flex; justify-content: space-between; }
+  .scale { flex-direction: column; text-align: right; }
+  .plot { position: relative; height: clamp(155px, 26vw, 205px); color: #24685a; border-block: 1px solid var(--line); cursor: crosshair; background: linear-gradient(to bottom, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)); }
+  .plot svg { width: 100%; height: 100%; display: block; }
+  .guide { position: absolute; top: 0; bottom: 0; left: var(--x); border-left: 1px dashed currentColor; pointer-events: none; }
+  .guide i { position: absolute; top: var(--y); width: 9px; height: 9px; background: currentColor; border: 1px solid white; border-radius: 50%; transform: translate(-55%, -50%); }
+  .hours { grid-column: 2; }
+  .scrub { margin-top: 15px; display: flex; align-items: center; gap: 14px; font-size: 14px; }
+  .scrub input { flex: 1; min-width: 0; height: 28px; accent-color: #25584e; }
+  details { margin: 14px 0; }
+  summary { cursor: pointer; }
+  .records { max-height: 20rem; overflow: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+  th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child { text-align: left; }
+  thead { position: sticky; top: 0; background: var(--paper); }
+</style>
