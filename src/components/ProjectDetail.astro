@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { formatDate, type Project } from '../lib/projects';
 import Tags from './Tags.astro';
 import Gallery from './Gallery.astro';
+import { sitePath } from '../lib/urls';
 interface Props { project: Project }
 const { project } = Astro.props;
 const { Content } = await render(project);
@@ -15,7 +16,8 @@ const { Content } = await render(project);
   </header>
   <Gallery project={project} />
   <div class="prose"><Content /></div>
-  {project.data.links.length > 0 && <nav class="project-resources" aria-label="Project resources">
+  {(project.data.links.length > 0 || project.data.presentation) && <nav class="project-resources" aria-label="Project resources">
+    {project.data.presentation && <a class="text-link" href={sitePath(project.data.presentation)}>View presentation and demos</a>}
     {project.data.links.map(link => <a class="text-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>)}
   </nav>}
 </article>

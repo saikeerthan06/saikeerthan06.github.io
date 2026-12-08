@@ -30,6 +30,10 @@ gallery:
   - src: ../../assets/safeplant-logos.png
     alt: Flora and SafePlant+ project logos.
     caption: Flora is the model; SafePlant+ is the desktop application.
+links:
+  - label: View code on GitHub
+    url: https://github.com/saikeerthan06/ComputerVision-Plant-Disease-Detector
+presentation: projects/safeplant-flora/presentation/
 ---
 
 ## Overview

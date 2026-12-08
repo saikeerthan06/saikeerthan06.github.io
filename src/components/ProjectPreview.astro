@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { formatDate, projectUrl, type Project } from '../lib/projects';
+import { sitePath } from '../lib/urls';
 interface Props { project: Project }
 const { project } = Astro.props;
 const { preview, cover, summary, title, category, date } = project.data;
@@ -16,5 +17,6 @@ const { preview, cover, summary, title, category, date } = project.data;
     </figure>
     {preview && <><h3>{preview.heading}</h3><p>{preview.body}</p></>}
     <a class="full-story" href={projectUrl(project.id)}>Read full project <span aria-hidden="true">→</span></a>
+    {project.data.presentation && <a class="full-story" href={sitePath(project.data.presentation)}>View presentation and demos</a>}
   </article>
 </template>

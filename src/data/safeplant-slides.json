@@ -1,0 +1,526 @@
+[
+  {
+    "title": "SafePlant+",
+    "text": [
+      "SafePlant+",
+      "By: Sai Keerthan, Xiu Wen, Jun Ming, Wei Xuan",
+      "EGT215 Project",
+      "3/02/2025"
+    ]
+  },
+  {
+    "title": "The team",
+    "text": [
+      "The Brains Behind SafePlant+",
+      "SafePlant+ & Flora Developer(MobileNetV3 Small)",
+      "Sai Keerthan",
+      "User Manual, AI Researcher (ConvNeXt, YoloV7)",
+      "Wei Xuan",
+      "Slides, User Manual,",
+      "Feature Engineer 2",
+      "Xiu Wen",
+      "Assistant Flora Developer,",
+      "AI Researcher (MobileNetV2)",
+      "Jun Ming"
+    ]
+  },
+  {
+    "title": "Table of contents",
+    "text": [
+      "Table of contents",
+      "01",
+      "Introduction",
+      "Objective",
+      "Background (target user)",
+      "Project overview (task breakdown)",
+      "03",
+      "Data",
+      "Comparison of models",
+      "Final Metric",
+      "Model Overview",
+      "02",
+      "Image Preprocessing",
+      "Project outcome evaluation (reflection, improvement)",
+      "04",
+      "App Demo",
+      "05",
+      "Final Results",
+      "06",
+      "Conclusion",
+      "Describe Data  (volume, no. of classes, no. of plants)",
+      "Data source",
+      "Data augmentation",
+      "Video and Live Demostration"
+    ]
+  },
+  {
+    "title": "Introduction",
+    "text": [
+      "Introduction",
+      "01"
+    ]
+  },
+  {
+    "title": "Problem statement",
+    "text": [
+      "Problem Statement",
+      "Plants everyday face getting adversely impacted by:",
+      "Fungi diseases",
+      "Bacterial diseases",
+      "Unknown viruses",
+      "Nonideal environmental conditions",
+      "Pests",
+      "This may tamper with its growth, including wilting, discolouration, stunted growth and even death.",
+      "An app designed to check for plant diseases can be proven to be essential for efficient farming as it empowers lab scientist by providing quick, accurate and accessible diagnosis."
+    ]
+  },
+  {
+    "title": "Target users",
+    "text": [
+      "Target User",
+      "Lab Scientists.",
+      "Farmers."
+    ]
+  },
+  {
+    "title": "The SafePlant+ solution",
+    "text": [
+      "Solution – SafePlant+",
+      "Our flagship application – SafePlant+ fuses cutting edge image classification techniques with powerful Artificial Intelligence capabilities with the aim to enhance plant health and productivity. With a user-friendly interface and continuous updates, SafePlant+ aims to revolutionize the way agricultural challenges are addressed, promoting sustainable and efficient farming practices."
+    ]
+  },
+  {
+    "title": "Product overview",
+    "text": [
+      "Product overview",
+      "SafePlant+",
+      "Flora",
+      "An application that integrates Flora, a cutting-edge deep learning model, to provide real-time plant disease diagnostics through image analysis. It empowers farmers with data-driven insights for improved crop management.\"",
+      "A computer vision model that utilizes deep learning to accurately diagnose plant diseases from images. By analyzing visual data, Flora can quickly identify various diseases, allowing farmers to intervene early and minimize crop losses. This technology aims to improve agricultural productivity and sustainability."
+    ]
+  },
+  {
+    "title": "Data",
+    "text": [
+      "Data",
+      "02"
+    ]
+  },
+  {
+    "title": "The dataset",
+    "text": [
+      "Describe Data",
+      "Dataset: New Plant Dataset",
+      "New Plant Disease Dataset from Kaggle",
+      "Number of Classes: 36  12",
+      "Types of Plants: 6",
+      "Volume: 28,069",
+      "Three Datasets: Train (70%); Validation (20%) and Test (10%)"
+    ]
+  },
+  {
+    "title": "Image processing",
+    "text": [
+      "Image Processing",
+      "03"
+    ]
+  },
+  {
+    "title": "Data augmentation",
+    "text": [
+      "Data Augmentation",
+      "Applied data augmentation (rotation, shifting, shearing, zooming, flipping, nearest fill). Also used Roboflow for Data Augmentation, ensuring the dataset is balanced.",
+      "Reason for Augmentation: Prevent overfitting and improve generalization.",
+      "By applying data augmentation, we expect the model to:",
+      "Reduce overfitting (avoids memorizing training data)",
+      "Perform better on unseen data (higher generalization)",
+      "Be more robust to real-world variations (lighting, angles, positions)"
+    ]
+  },
+  {
+    "title": "The model",
+    "text": [
+      "The Model",
+      "04"
+    ]
+  },
+  {
+    "title": "Introducing Flora",
+    "text": [
+      "Powered by MobileNetV3 Small, a CNN architecture optimised for mobile and embedded vision applications.",
+      "Utilises Intelligent Image Classification tools that allow it to classify > 10 different types of diseases.",
+      "Packs a punch, despite being light in size.",
+      "Introducing Flora"
+    ]
+  },
+  {
+    "title": "Model selection",
+    "text": [
+      "Model Selection Process",
+      "Models considered: YOLOv7, Convnext, MobilenetV3 Small, Mobilenetv2, ResNet, Faster R-CNN",
+      "Challenges during training:YOLOv7 – Complex and it requires more training and computational resources which is unreasonable for a       simple classification",
+      "Convnext – It is not meant for real-time applications as it is slow and it has huge parameters of close to       40million",
+      "ResNet – More parameters and hence slower to train",
+      "Faster R-CNN – Extremely slow and require more training",
+      "We have then brought it down to two models, MobileNetV2 & MobileNetV3"
+    ]
+  },
+  {
+    "title": "Comparing training settings",
+    "text": [
+      "Resizing: Images are resized to (224, 224)",
+      "Batch size: 32",
+      "Shuffling: seed=123, images are shuffled consistently for each run.",
+      "Label_mode: \"categorical\"",
+      "Combined GAP with GMP and applied Batch Normalisation to the combined pool.",
+      "Applied regularization techniques.",
+      "Resizing: Images are resized to (224, 224),",
+      "Batch size: 32",
+      "Shuffling: seed=123, images are shuffled consistently for each run.",
+      "Label_mode: \"categorical\"",
+      "Combined GAP with GMP and applied Batch Normalisation to the combined pool.",
+      "Applied regularization techniques.",
+      "MobileNet_V3 Small",
+      "MobileNet_V2",
+      "Comparison of Models"
+    ]
+  },
+  {
+    "title": "Comparing accuracy",
+    "text": [
+      "Comparison of Models",
+      "MobileNet_V3 Small",
+      "Achieved an accuracy of 99% on the test dataset.",
+      "MobileNet_V2",
+      "Achieved a test Accuracy of 98% on test dataset."
+    ]
+  },
+  {
+    "title": "MobileNetV3 Small",
+    "text": [
+      "MobileNet_V3 Small",
+      "Comparison of Models"
+    ]
+  },
+  {
+    "title": "MobileNetV2",
+    "text": [
+      "MobileNet_V2",
+      "Comparison of Models"
+    ]
+  },
+  {
+    "title": "MobileNetV2 training",
+    "text": [
+      "Metrics - V2",
+      "Used the exact same preprocessing method as Flora (shows minimal sign of overfitting)"
+    ]
+  },
+  {
+    "title": "MobileNetV2 metrics",
+    "text": [
+      "Metrics - V2"
+    ]
+  },
+  {
+    "title": "MobileNetV2 classification report",
+    "text": [
+      "V2 Metric – Classification Report",
+      "Is a classification report of MobileNetV2.",
+      "Showcasing very high precision, recall and F1 score, indicating excellent performance for every class."
+    ]
+  },
+  {
+    "title": "MobileNetV2 confusion matrix",
+    "text": [
+      "V2 Metric – Confusion Matrix",
+      "Represents TN, TP, FP, FN values of MobileNetV2.",
+      "The highlighted boxes shows the correct predictions for each class, where in this case, MobileNetV2 is making more incorrect classifications compared to Flora concluding that Flora is the most suitable option with excellent performance."
+    ]
+  },
+  {
+    "title": "Flora accuracy",
+    "text": [
+      "V3 Metrics - Accuracy",
+      "Shows the Accuracy of the model, with both curves almost approaching 100% accuracy.",
+      "The graph shows us that the model is fitting well and is learning is improving with every epoch, generalising well to unseen data.",
+      "Minimal gap in between training and validation indicating low overfitting."
+    ]
+  },
+  {
+    "title": "Flora loss",
+    "text": [
+      "V3 Metrics - Loss",
+      "Shows the Loss of the model decreasing steadily during training.",
+      "This shows that the model is learning and fitting the data well.",
+      "The Model has hit its optimal performance as we see the two lines starting to flatten out."
+    ]
+  },
+  {
+    "title": "Flora classification report",
+    "text": [
+      "V3 Metric – Classification Report",
+      "Is a classification report of Flora.",
+      "Showcasing very high precision, recall and F1 score, indicating excellent performance for every class."
+    ]
+  },
+  {
+    "title": "Flora confusion matrix",
+    "text": [
+      "V3 Metric – Confusion Matrix",
+      "Represents TN, TP, FP, FN values of Flora.",
+      "The highlighted boxes shows the correct predictions for each class, where in this case, Flora is making almost no misclassifications, showcasing Flora’s excellent performance."
+    ]
+  },
+  {
+    "title": "Activation functions",
+    "text": [
+      "Key Improvements in V3:",
+      "Instead of sticking with the default ReLu function, we opted for the ”Swish” function.",
+      "Swish has a smoother nature, resulting in better gradient flow, leading to more stable and efficient gradient propagation. Since it does not filter out negative values, it allows for the model to retain useful information even in the lower layers, solving the “dying” ReLu problem.",
+      "Google researches too admit that Swish outperforms ReLu primarily in deep neural networks, fitting with our line of work."
+    ]
+  },
+  {
+    "title": "Pooling layers",
+    "text": [
+      "Key Improvements in V3:",
+      "Combining both GAP and GMP allows for the capture of complementary information from feature maps, translating to improved performance of Flora.",
+      "Since GAP captures the global context and GMP captures the most distinguished features of the image, the combined pool leverages the global context and the discriminative local features to shape a more comprehensive representation of the image.",
+      "Allows to be robust to various image transformations, deeming it of paramount importance for complex image classification tasks"
+    ]
+  },
+  {
+    "title": "Practical use case",
+    "text": [
+      "Key Improvement– Practical Use Case",
+      "Due to the more advanced V3 Small architecture, the combined pool and the Switch Activation Function, Flora is able to recognise pictures that are not present in either the Train, Val or Test set.",
+      "The above video is an example of some of the images from different classes that were taken from the internet, which Flora can predict correctly with a relatively high confidence score.",
+      "This shows Flora’s ability to generalise and predict well to unseen data."
+    ],
+    "video": {
+      "left": 22.679,
+      "top": 26.519,
+      "width": 54.642,
+      "height": 35.534
+    }
+  },
+  {
+    "title": "Why V3 over V2?",
+    "text": [
+      "MobileNetV3 is a newer technology, allowing for even more power as compared to MobileNetV2.",
+      "With its blazingly fast predictions, users can expect faster and more reliable responses from Flora due to MobileNetV3.",
+      "Performs better on unseen data as compared to V2, allowing for the Model to even classify images from the internet correctly.",
+      "Why V3 over V2?"
+    ]
+  },
+  {
+    "title": "Model size",
+    "text": [
+      "10,000,000 +",
+      "Parameters used to train & test Flora.",
+      "95%",
+      "(V3 Small & V2)"
+    ]
+  },
+  {
+    "title": "Training time",
+    "text": [
+      "45+ Hours",
+      "Taken to train Flora.",
+      "95%"
+    ]
+  },
+  {
+    "title": "SafePlant+ demonstration",
+    "text": [
+      "SafePlant+ Demonstration",
+      "05"
+    ]
+  },
+  {
+    "title": "Introducing SafePlant+",
+    "text": [
+      "Introducing SafePlant+, the intelligent plant care solution. SafePlant+ simplifies plant care by instantly identifying plants from a photo and providing tailored care recommendations.",
+      "Built with user-friendliness and power in the mind, SafePlant+ has been tailored for both power users, and casual users. Be it Lab Scientists or day to day household gardeners.",
+      "Introducing SafePlant+"
+    ]
+  },
+  {
+    "title": "Log in",
+    "text": [
+      "Log In",
+      "Upon launching SafePlant+, users are greeted with a Log In Page.",
+      "Users input their credentials and if they match they are then brought to the main function page."
+    ],
+    "video": {
+      "left": 57.744,
+      "top": 32.191,
+      "width": 26.833,
+      "height": 41.205
+    }
+  },
+  {
+    "title": "Sign up",
+    "text": [
+      "Sign Up",
+      "Similar to the log in page, the user can click on the “New to SafePlant+? Sign Up here” link and it will take them to the sign up page.",
+      "Once they finish signing up, they are greeted with a Welcome Window which is only there for new users, subsequent signs in will not display the welcome window message."
+    ],
+    "video": {
+      "left": 60.029,
+      "top": 33.433,
+      "width": 24.258,
+      "height": 42.914
+    }
+  },
+  {
+    "title": "Quick scan",
+    "text": [
+      "Main Function Page – Quick Scan 1",
+      "Once logged in, users will be greeted with the Function Page, where multiple different functionalities can be leveraged, which will be explained in detail later.",
+      "The first way to upload photos is to click on the box and select the photo from your finder/file explorer."
+    ],
+    "video": {
+      "left": 56.993,
+      "top": 35.216,
+      "width": 28.533,
+      "height": 39.717
+    }
+  },
+  {
+    "title": "Upload photos",
+    "text": [
+      "Main Function Page – Uploaded Photos",
+      "To upload an image, users can also drag and drop images into the box.",
+      "To send the photos into the model, users can press the “Quick Scan” button."
+    ],
+    "video": {
+      "left": 53.997,
+      "top": 33.298,
+      "width": 34.525,
+      "height": 39.717
+    }
+  },
+  {
+    "title": "View history",
+    "text": [
+      "Main Function Page – View History",
+      "To view their past scans, users can click on the “View History” Button, where they can see their past scans.",
+      "Viewers have the option to change the name of the image, description of the image.",
+      "Users also have the option to save their changes, delete the individual image and view the results of the model.",
+      "Viewers can also choose to delete all the images in the history."
+    ],
+    "video": {
+      "left": 58.328,
+      "top": 34.255,
+      "width": 26.327,
+      "height": 40.732
+    }
+  },
+  {
+    "title": "View results",
+    "text": [
+      "Main Function Page – View Results",
+      "To view Flora’s Verdict of the picture, users can click “View Results” button.",
+      "A separate window will pop up showing the predicted label and the confidence score of the model."
+    ],
+    "video": {
+      "left": 52.355,
+      "top": 33.707,
+      "width": 37.732,
+      "height": 39.308
+    }
+  },
+  {
+    "title": "One more thing",
+    "text": [
+      "One more thing…"
+    ]
+  },
+  {
+    "title": "SafePlant+ and ChatGPT",
+    "text": [
+      "SafePlant+ & ChatGPT",
+      "With ChatGPT just at the corner of SafePlant+, users can get way more out of the application, allowing quick and fast answers from State-Of-The-Art GPT4 Model, enhancing user experience through Natural Language Activities. Ready for anything 24/7.",
+      "+"
+    ]
+  },
+  {
+    "title": "Open the chatbot",
+    "text": [
+      "Main Function Page – ChatGPT",
+      "To access this users can click on the “ChatGPT ChatBot” button, where they will be presented with a list of chats they have conversed with GPT.",
+      "User either has the options to continue the chat, rename the chat or delete the chat entirely."
+    ],
+    "video": {
+      "left": 49.404,
+      "top": 33.11,
+      "width": 45.508,
+      "height": 39.356
+    }
+  },
+  {
+    "title": "Chat with the assistant",
+    "text": [
+      "Main Function Page – ChatGPT",
+      "When users click on “continue”, it brings them to the chat window where they can type in their prompts.",
+      "The GPT window utilised Natural Language Processing through the Spacy Python package to format GPT responses for longer outputs."
+    ],
+    "video": {
+      "left": 45.154,
+      "top": 25.392,
+      "width": 20.151,
+      "height": 71.033
+    }
+  },
+  {
+    "title": "Ask GPT about a result",
+    "text": [
+      "GPT In View-Results Window",
+      "After Flora gives a verdict, users can click on the “Ask GPT” button to get direct responses from GPT4.",
+      "Soon, GPT will return with a comprehensive summary about the identified diseases and will provide additional insights about it."
+    ],
+    "video": {
+      "left": 57.669,
+      "top": 33.716,
+      "width": 27.179,
+      "height": 41.759
+    }
+  },
+  {
+    "title": "Conclusion and possible improvements",
+    "text": [
+      "Conclusion & Possible Improvements",
+      "06"
+    ]
+  },
+  {
+    "title": "Project evaluation",
+    "text": [
+      "Project Evaluation",
+      "Attempted to utilize other models (ConvNeXt, YoloV7) but found to be not working.",
+      "If had more time, would put in more functionalities into the PyQT6 Application",
+      "Model does not fully classify images from all classes from the internet, more data augmentation could help."
+    ]
+  },
+  {
+    "title": "Suggested improvements",
+    "text": [
+      "Utilise Flutter & Dart instead of PyQT6 to build the application, allowing for cross deployment into Mobile Applications, more useful for day to day gardeners and farmers.",
+      "Use the same data augmentation and transformation techniques for better comparison of models in order to predict better for images from the internet.",
+      "Suggestion for improvements"
+    ]
+  },
+  {
+    "title": "Thank you",
+    "text": [
+      "Thank You!",
+      "Please keep this slide for attribution",
+      "SafePlant+ leverages intelligent, real time insights to deliver plant care solutions. Coupled with GPT, simplifying plant management and enhancing user-experience for everyone!",
+      "Let us build a green world together!",
+      "+",
+      "+"
+    ]
+  }
+]

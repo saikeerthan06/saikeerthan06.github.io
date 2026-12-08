@@ -26,6 +26,7 @@ const projects = defineCollection({
       companion: z.object({ src: image(), alt: z.string().min(1) }).optional(),
       gallery: z.array(screenshot).min(1),
       links: z.array(z.object({ label: z.string().min(1), url: z.url() })).default([]),
+      presentation: z.string().min(1).optional(),
     });
   },
 });
