@@ -4,7 +4,18 @@ A static Astro portfolio with an interactive typographic sculpture, five project
 
 ## Local development
 
-Use Node 24.10.0 and pnpm 11.8.0. Install with `pnpm install --frozen-lockfile`, then run `pnpm dev`.
+Use Node 24.10.0 and pnpm 11.8.0. From the project root, run:
+
+```sh
+./portfolio.sh up     # Start in the background and print the local URL
+./portfolio.sh down   # Stop this project's Astro dev server
+```
+
+The first start installs dependencies if Astro is missing. Open the printed URL
+(normally http://127.0.0.1:4321/). You can close the terminal and run the stop
+command later. To see server logs, run `pnpm exec astro dev logs`.
+
+### Checks and tests
 
 ```sh
 pnpm check
