@@ -1,279 +1,133 @@
-import type { createSculpture } from "./sculpture.js";
-
-const completionKey = "sai.entrance.v1";
-const clamp = (n: number) => Math.min(1, Math.max(0, n));
-const ease = (n: number) => n * n * (3 - 2 * n);
+const orbitDuration = 2360;
+const revealDuration = 1290;
+const progress = (time: number, start: number, end: number) =>
+  Math.max(0, Math.min(1, (time - start) / (end - start)));
+function ease(t: number) {
+  return t * t * (3 - 2 * t);
+}
 
 export function initEntrance(root: HTMLElement) {
-  const find = <T extends HTMLElement>(selector: string) =>
-    root.querySelector<T>(selector)!;
-  const canvas = find<HTMLCanvasElement>("canvas");
-  const panel = find(".float-panel"),
-    foyer = find(".foyer"),
-    stage = find(".hero-stage");
-  const fold = find(".fold"),
-    signature = find(".signature"),
-    sections = find("#portfolio-sections");
-  const replay = find<HTMLButtonElement>(".replay"),
-    turn = find<HTMLButtonElement>(".turn");
-  const status = find("[data-entrance-status]");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let draw: ReturnType<typeof createSculpture> | undefined;
-  let angle = 1,
-    reveal = 1,
-    direction = 1,
-    frame = 0,
-    timer = 0,
-    generation = 0;
-  let gesture: {
-    id: number;
-    x: number;
-    angle: number;
-    choose: boolean;
-  } | null = null;
-  let entryHeight = 0,
-    entryTop = 0,
-    restHeight = 0,
-    restTop = 0;
+  const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const control = find<HTMLButtonElement>(".entrance-control");
+  const label = find(".entrance-control span");
+  const stage = find(".universe");
+  const orbit = find(".orbits");
+  const objects = [...orbit.querySelectorAll<HTMLElement>("[data-orbiter]")];
+  const name = find(".intro-name");
+  const sections = find("#portfolio-sections");
+  const portrait = find(".portrait-frame");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const html = document.documentElement;
+  let animation = 0;
+  let started = 0;
+  let radiusX = 0, radiusY = 0;
+  let dx = 0, dy = 0, initialScale = 1;
+  const playing = () => root.dataset.phase === "orbiting";
 
   function measure() {
-    const gutter = Math.min(48, Math.max(21, root.clientWidth * 0.05));
-    entryHeight = Math.max(
-      document.documentElement.clientHeight,
-      panel.offsetHeight + gutter * 2,
-    );
-    entryTop = (entryHeight - panel.offsetHeight) / 2;
-    const scale = 900 / (900 + 382);
-    restTop = gutter;
-    restHeight =
-      gutter +
-      panel.offsetHeight * 0.25 * (1 - scale) +
-      scale * (stage.offsetTop + stage.offsetHeight - gutter * 1.1);
+    radiusX = orbit.offsetWidth / 2;
+    radiusY = orbit.offsetHeight / 2;
+    // Measure the resting position without interrupting a flight on resize.
+    const transform = portrait.style.transform;
+    portrait.style.transform = "none";
+    const target = portrait.getBoundingClientRect();
+    portrait.style.transform = transform;
+    const viewport = stage.getBoundingClientRect();
+    dx = viewport.left + viewport.width / 2 - (target.left + target.width / 2);
+    dy = viewport.top + viewport.height / 2 - (target.top + target.height / 2);
+    initialScale = Math.min(292, viewport.height * .39, viewport.width * .42) / target.width;
   }
-  function position(t: number) {
-    reveal = t;
-    const recess = ease(t),
-      page = ease(clamp((t - 0.11) / 0.8)),
-      byline = ease(clamp((t - 0.06) / 0.71));
-    const unfolding = clamp((t - 0.035) / 0.88);
-    root.style.setProperty("--surface-depth", String(1 - recess));
-    panel.style.setProperty(
-      "--panel-top",
-      entryTop + (restTop - entryTop) * recess + "px",
-    );
-    // Flatten the final frame. WebKit can paint an image outside its measured
-    // bounds when an offscreen depth transform survives the animation.
-    panel.style.transform =
-      t === 1
-        ? `scale(${900 / (900 + 382)}) translateY(${-restTop * 1.1}px)`
-        : `perspective(900px) translate3d(0,${-restTop * 1.1 * recess}px,${-382 * recess}px) rotateX(${-6 * Math.sin(Math.PI * recess)}deg)`;
-    foyer.style.height =
-      entryHeight + (restHeight - entryHeight) * recess + "px";
-    fold.style.gridTemplateRows = 1 - (1 - unfolding) ** 2 + "fr";
-    signature.style.opacity = String(byline);
-    signature.style.transform = `translateY(${16 * (1 - byline)}px)`;
-    sections.style.opacity = String(page);
-    sections.style.transform =
-      page === 1 ? "" : `translateY(${48 * (1 - page)}px)`;
+
+  function draw(ms: number) {
+    // Keep the orbit moving at full speed until the portrait reveal begins.
+    const reveal = ms - orbitDuration;
+    const collapse = ease(progress(reveal, 30, 690));
+    const angle = -.79 + ms * .00056 + collapse * .79;
+    const enter = 1 - (1 - progress(ms, 0, 480)) ** 3;
+    const radius = (.87 + .13 * enter) * (1 - collapse);
+    orbit.style.transform = `scale(${radius})`;
+    orbit.style.opacity = String(1 - ease(progress(reveal, 430, 660)));
+    objects.forEach((item, index) => {
+      const phase = angle + index * 2 * Math.PI / objects.length;
+      const x = Math.cos(phase) * radiusX, y = Math.sin(phase) * radiusY;
+      const depth = Math.sin(phase);
+      const appear = 1 - (1 - progress(ms, 35 * index, 410 + 35 * index)) ** 3;
+      const size = (.96 + .12 * depth) * (.62 + .38 * appear);
+      const tilt = 9 + Math.sin(phase * 2 + ms * .002) * 9;
+      item.style.opacity = String(appear);
+      item.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) rotate(${tilt}deg) scale(${size})`;
+    });
+    const vanish = ease(progress(reveal, 0, 360));
+    name.style.transform = `scale(${.96 + .04 * enter - .24 * vanish})`;
+    name.style.opacity = String(1 - vanish);
+
+    if (reveal < 380) return;
+    const appear = 1 - (1 - progress(reveal, 380, 780)) ** 3;
+    const move = ease(progress(reveal, 660, 1150));
+    const scale = initialScale * appear * (1 - move) + move;
+    portrait.style.opacity = String(Math.min(1, appear * 2));
+    portrait.style.transform = `translate(${dx * (1 - move)}px,${dy * (1 - move)}px) scale(${scale})`;
+    stage.style.opacity = String(1 - ease(progress(reveal, 630, 1000)));
+    root.style.setProperty("--arrived", String(ease(progress(reveal, 780, 1230))));
+    root.style.setProperty("--details", String(ease(progress(reveal, 1080, revealDuration))));
   }
-  function cancel() {
-    generation++;
-    cancelAnimationFrame(frame);
-    clearTimeout(timer);
-    gesture = null;
-  }
-  function rememberTurn() {
-    try {
-      sessionStorage.setItem(completionKey, "1");
-    } catch {
-      /* Still usable for this visit. */
-    }
-  }
-  function settle(remember = false) {
-    cancel();
-    angle = 1;
-    delete document.documentElement.dataset.entrancePending;
-    root.dataset.phase = "revealed";
-    fold.inert = false;
-    fold.removeAttribute("aria-hidden");
-    canvas.hidden = true;
-    delete root.dataset.rendering;
-    replay.hidden = false;
-    position(1);
-    if (remember) {
-      rememberTurn();
-      status.textContent = "Made by Sai. The portfolio is now open.";
-      if (
-        document.activeElement === turn ||
-        document.activeElement === document.body
-      ) {
-        find("#about-title").focus({ preventScroll: true });
-      }
-    }
-  }
-  function renderAngle() {
-    try {
-      draw?.(angle);
-    } catch {
-      settle();
-    }
-  }
-  async function start() {
-    cancel();
-    const run = generation;
-    angle = 0;
-    direction = 1;
-    measure();
-    position(0);
-    root.dataset.phase = "idle";
-    replay.hidden = true;
-    fold.inert = true;
-    fold.setAttribute("aria-hidden", "true");
-    delete document.documentElement.dataset.entrancePending;
-    if (motion.matches) {
-      settle();
-      return;
-    }
-    try {
-      if (!draw) {
-        timer = window.setTimeout(() => settle(), 4500);
-        const module = await import("./sculpture.js");
-        if (run !== generation) return;
-        clearTimeout(timer);
-        draw = module.createSculpture(canvas);
-      }
-      if (run !== generation) return;
-      canvas.hidden = false;
-      canvas.setAttribute(
-        "aria-label",
-        "A cobalt sculpture spelling MADE YOU.",
-      );
-      renderAngle();
-      if (root.dataset.phase !== "revealed") root.dataset.rendering = "";
-    } catch {
-      settle();
-    }
-  }
-  function animate(
-    duration: number,
-    update: (t: number) => void,
-    done: () => void,
-  ) {
-    const startTime = performance.now(),
-      run = generation;
-    function tick(now: number) {
-      if (generation !== run) return;
-      const t = clamp((now - startTime) / duration);
-      update(t);
-      if (generation !== run) return;
-      if (t < 1) frame = requestAnimationFrame(tick);
-      else {
-        frame = 0;
-        done();
-      }
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function hold() {
-    gesture = null;
-    angle = 1;
-    root.dataset.phase = "holding";
-    rememberTurn();
-    renderAngle();
-    if (root.dataset.phase === "revealed") return;
-    canvas.setAttribute("aria-label", "The sculpture spells LOOK.");
-    status.textContent = "LOOK.";
-    timer = window.setTimeout(() => {
-      root.dataset.phase = "revealing";
-      animate(1760, position, () => settle(true));
-    }, 390);
-  }
+
   function finish() {
-    if (!["idle", "turning"].includes(root.dataset.phase ?? "") || frame)
-      return;
-    if (!draw || motion.matches) {
-      settle(true);
-      return;
-    }
-    root.dataset.phase = "turning";
-    gesture = null;
-    const from = angle;
-    animate(
-      Math.max(150, 980 * (1 - from)),
-      (t) => {
-        angle = from + (1 - from) * ease(t);
-        renderAngle();
-      },
-      hold,
-    );
+    if (!playing()) return;
+    cancelAnimationFrame(animation);
+    root.dataset.phase = "revealed";
+    root.style.removeProperty("--arrived");
+    root.style.removeProperty("--details");
+    portrait.style.removeProperty("transform");
+    portrait.style.removeProperty("opacity");
+    sections.inert = false;
+    label.textContent = "Replay entrance";
+    try {
+      sessionStorage.setItem("sai.entrance.v2", "1");
+    } catch { /* The page also works with storage disabled. */ }
   }
-  turn.addEventListener("click", finish);
-  replay.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    void start();
-    if (!turn.hidden) turn.focus({ preventScroll: true });
-  });
-  canvas.addEventListener("pointerdown", (e) => {
-    if (
-      !e.isPrimary ||
-      e.button !== 0 ||
-      !["idle", "turning"].includes(root.dataset.phase ?? "")
-    )
-      return;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    gesture = { id: e.pointerId, x: e.clientX, angle, choose: angle === 0 };
-    canvas.setPointerCapture(e.pointerId);
-  });
-  function drag(e: PointerEvent) {
-    if (!gesture || gesture.id !== e.pointerId) return;
-    const distance = e.clientX - gesture.x;
-    if (gesture.choose) {
-      if (Math.abs(distance) < 3) return;
-      direction = Math.sign(distance);
-      gesture.choose = false;
-    }
-    angle = clamp(
-      gesture.angle + (direction * distance) / (canvas.clientWidth * 0.43),
-    );
-    root.dataset.phase = "turning";
-    if (angle >= 1) hold();
-    else renderAngle();
+
+  function tick(now: number) {
+    if (now - started >= orbitDuration + revealDuration) return finish();
+    draw(now - started);
+    animation = requestAnimationFrame(tick);
   }
-  canvas.addEventListener("pointermove", drag);
-  canvas.addEventListener("pointerup", (e) => {
-    if (!gesture || gesture.id !== e.pointerId) return;
-    drag(e);
-    gesture = null;
-    if (angle >= 84 / 90 && angle < 1) finish();
-  });
-  canvas.addEventListener("lostpointercapture", () => {
-    gesture = null;
-  });
-  canvas.addEventListener("webglcontextlost", () => {
-    draw = undefined;
-    settle();
-  });
-  motion.addEventListener("change", () => {
-    if (motion.matches) settle();
-  });
-  window.addEventListener("hashchange", () => {
-    if (!location.hash || root.dataset.phase === "revealed") return;
-    settle();
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  });
-  const resize = () => {
+
+  function start() {
+    delete html.dataset.entrancePending;
+    root.dataset.phase = "orbiting";
+    sections.inert = true;
+    label.textContent = "Skip entrance";
+    stage.style.opacity = "1";
     measure();
-    position(reveal);
-    if (!canvas.hidden) renderAngle();
-  };
-  new ResizeObserver(resize).observe(stage);
-  window.addEventListener("resize", resize);
-  measure();
-  if (
-    document.documentElement.hasAttribute("data-entrance-pending") &&
-    !location.hash
-  )
-    void start();
-  else settle();
+    started = performance.now();
+    // An explicit replay with reduced motion is a still, dismissed by the visitor.
+    if (reduced.matches) draw(800);
+    else tick(started);
+  }
+
+  control.hidden = false;
+  control.addEventListener("click", () => {
+    if (playing()) return finish();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    start();
+  });
+  stage.addEventListener("click", finish);
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") finish();
+  });
+  window.addEventListener("wheel", finish, { passive: true });
+  window.addEventListener("touchmove", finish, { passive: true });
+  window.addEventListener("scroll", () => { if (window.scrollY > 0) finish(); });
+  window.addEventListener("hashchange", finish);
+  window.addEventListener("pagehide", finish);
+  reduced.addEventListener("change", finish);
+  window.addEventListener("resize", () => {
+    if (!playing()) return;
+    measure();
+    if (reduced.matches) draw(800);
+  });
+
+  if (html.hasAttribute("data-entrance-pending") && !location.hash && !window.scrollY && !reduced.matches) start();
+  else delete html.dataset.entrancePending;
 }

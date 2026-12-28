@@ -20,13 +20,15 @@ const slugs = [
 const rail = (page: Page) => page.locator("[data-project-rail]");
 const offset = (page: Page) => rail(page).evaluate((el) => el.scrollLeft);
 const phase = (page: Page) => page.locator(".portfolio");
+const replayEntrance = (page: Page) => page.getByRole("button", { name: "Replay entrance" });
+const skipEntrance = (page: Page) => page.getByRole("button", { name: "Skip entrance" });
 const dialog = (page: Page) => page.getByRole("dialog");
 const themeSwitch = (page: Page) => page.getByRole("switch", { name: "Dark mode" });
 
 test("the theme switch mirrors Replay entrance and keeps the selected projects", async ({ page }) => {
   await page.goto("./");
   const toggle = themeSwitch(page);
-  const replay = page.getByRole("button", { name: "Replay entrance" });
+  const replay = replayEntrance(page);
   await expect(toggle).toBeVisible();
   await expect(toggle).not.toBeChecked();
   const left = (await toggle.boundingBox())!;
@@ -612,92 +614,126 @@ test("a missing gallery image has a readable fallback", async ({ page }) => {
   await expect(page.locator("[data-gallery-slide]:visible img")).toBeVisible();
 });
 
-test("reduced motion and direct section visits bypass the entrance; the page fits the viewport", async ({
+test("reduced motion opens About immediately and supports a static replay", async ({
   page,
 }) => {
+  await page.clock.install();
   await page.goto("./");
-  await expect(phase(page)).toHaveAttribute("data-phase", "revealed");
-  await expect(page.getByRole("button", { name: "Turn me" })).toBeHidden();
+  expect(await phase(page).getAttribute("data-phase")).toBe("revealed");
+  await expect(page.locator(".universe")).toBeHidden();
+  await expect(page.locator("#about-title")).toBeInViewport();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+  await replayEntrance(page).click();
+  await expect(page.locator(".universe")).toBeVisible();
+  // No automatic transition after the usual entrance duration.
+  await page.clock.fastForward(5000);
+  await skipEntrance(page).click();
+  await expect(replayEntrance(page)).toBeVisible();
+});
+
+test("a direct section link bypasses the entrance even with motion enabled", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("./#contact");
-  await expect(phase(page)).toHaveAttribute("data-phase", "revealed");
+  expect(await phase(page).getAttribute("data-phase")).toBe("revealed");
+  await expect(page.locator(".universe")).toBeHidden();
   await expect(page.locator("#contact")).toBeInViewport();
 });
 
-test("first visit accepts a partial drag, completes the turn, remembers the tab and replays", async ({
+test("five project symbols orbit, reveal About automatically and replay only on request in the same tab", async ({
   page,
   context,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("./");
-  const hasGraphics = await page.evaluate(
-    () => !!document.createElement("canvas").getContext("webgl"),
-  );
-  if (!hasGraphics) {
-    await expect(phase(page)).toHaveAttribute("data-phase", "revealed");
-    await expect(
-      page.getByRole("heading", { name: "About", exact: true }),
-    ).toBeVisible();
-    return;
-  }
-  await expect(phase(page)).toHaveAttribute("data-rendering", "");
-  const canvas = page.locator(".hero-stage canvas");
-  const box = (await canvas.boundingBox())!;
-  const y = box.y + box.height / 2;
-  const x = box.x + box.width * 0.25;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + box.width * 0.14, y, { steps: 3 });
-  await page.mouse.up();
-  await expect(phase(page)).toHaveAttribute("data-phase", "turning");
-  const turn = page.getByRole("button", { name: "Turn me" });
-  await turn.focus();
-  await page.keyboard.press("Enter");
-  await expect(phase(page)).toHaveAttribute("data-phase", "revealed", {
-    timeout: 10000,
+  await page.goto("./", { waitUntil: "domcontentloaded" });
+  const stage = page.locator(".universe");
+  const objects = stage.locator("[data-orbiter]");
+  await expect(phase(page)).toHaveAttribute("data-phase", "orbiting");
+  await expect(skipEntrance(page)).toBeVisible();
+  await expect(objects).toHaveCount(5);
+  const position = () => objects.first().evaluate((el) => {
+    const { x, y } = el.getBoundingClientRect();
+    return [Math.round(x), Math.round(y)];
   });
-  await expect(page.locator(".fold")).not.toHaveAttribute("inert", "");
+  const start = await position();
+  await expect.poll(position).not.toEqual(start);
+  await expect(stage).toBeVisible();
+  await expect(phase(page)).toHaveAttribute("data-phase", "revealed");
+  await expect(stage).toBeHidden();
+  await expect(page.locator("#portfolio-sections")).not.toHaveAttribute("inert");
+  await expect(page.locator("#about-title")).toBeInViewport();
+  await expect(page.locator(".pf-portrait")).toBeInViewport();
+
   await page.reload();
-  await expect(
-    page.getByRole("button", { name: "Replay entrance" }),
-  ).toBeVisible();
-  await expect(turn).toBeHidden();
-  await page.getByRole("button", { name: "Replay entrance" }).click();
-  await expect(turn).toBeVisible();
-  await expect(canvas).toBeVisible();
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + box.width * 0.48, y, { steps: 5 });
-  await page.mouse.up();
-  await expect(canvas).toHaveAttribute(
-    "aria-label",
-    "The sculpture spells LOOK.",
-  );
-  await expect(phase(page)).toHaveAttribute("data-phase", "revealed", {
-    timeout: 10000,
-  });
+  expect(await phase(page).getAttribute("data-phase")).toBe("revealed");
+  await replayEntrance(page).click();
+  await expect(phase(page)).toHaveAttribute("data-phase", "orbiting");
+  await page.keyboard.press("Escape");
+  await expect(stage).toBeHidden({ timeout: 1000 });
+  await expect(replayEntrance(page)).toBeVisible();
+
   const second = await context.newPage();
   await second.emulateMedia({ reducedMotion: "no-preference" });
-  await second.goto("./");
-  await expect(second.getByRole("button", { name: "Turn me" })).toBeVisible();
+  await second.goto("./", { waitUntil: "domcontentloaded" });
+  await skipEntrance(second).click();
+  await expect(phase(second)).toHaveAttribute("data-phase", "revealed", { timeout: 1000 });
+  await second.reload();
+  expect(await phase(second).getAttribute("data-phase")).toBe("revealed");
   await second.close();
 });
 
-test("graphics initialization failure exposes the portfolio", async ({
-  page,
-}) => {
+test("the orbit closes on the About portrait and a click opens the page immediately", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.route("**/_astro/sculpture*.js", (route) => route.abort());
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
   await page.goto("./");
+  const objects = page.locator("[data-orbiter], .pf-portrait");
+  await expect(objects).toHaveCount(6);
+  await objects.evaluateAll((images: HTMLImageElement[]) => Promise.all(images.map(image => image.decode())));
+
+  await page.clock.fastForward(2016);
+  await expect(page.locator(".intro-name span")).toHaveText("AI & Data Engineer");
+  await expect(page.locator(".intro-name")).toHaveCSS("opacity", "1");
+  const orbiter = page.locator("[data-orbiter]").first();
+  const before = await orbiter.boundingBox();
+  await page.clock.fastForward(288);
+  expect(await orbiter.boundingBox()).not.toEqual(before);
+  await expect(page.locator(".intro-name")).toHaveCSS("opacity", "1");
+  await page.clock.fastForward(712);
+  const portrait = page.locator(".pf-portrait");
+  const center = async () => {
+    const rect = (await portrait.boundingBox())!;
+    return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+  };
+  const stage = (await page.locator(".universe").boundingBox())!;
+  const position = await center();
+  expect(position.x).toBeCloseTo(stage.x + stage.width / 2, 0);
+  expect(position.y).toBeCloseTo(stage.y + stage.height / 2, 0);
+  await expect(page.locator(".portrait-frame")).toHaveCSS("opacity", "1");
+  await page.mouse.click(position.x, position.y);
   await expect(phase(page)).toHaveAttribute("data-phase", "revealed");
-  await expect(page.locator("#ez-lock")).toBeVisible();
+  expect((await center()).x).toBeGreaterThan(position.x);
+  await expect(page.locator("#portfolio-sections")).not.toHaveAttribute("inert");
+});
+
+test("the prepaint fallback releases the portfolio if modules never load", async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // Keep the inline prepaint script. Astro can inline or split the module bundles.
+  await page.route(baseURL!, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replaceAll('type="module"', 'type="application/json"');
+    await route.fulfill({ response, body });
+  });
+  await page.goto("./");
+  await expect(page.locator("html")).not.toHaveAttribute("data-entrance-pending", { timeout: 7000 });
+  await expect(page.locator(".universe")).toBeHidden();
+  await expect(replayEntrance(page)).toBeHidden();
+  await expect(page.locator("#about-title")).toBeInViewport();
   await page.locator("#ez-lock").click();
-  await expect(dialog(page)).toBeVisible();
+  await expect(page).toHaveURL(/\/projects\/ez-lock\/$/);
 });
 
 test("sharing metadata, favicon and missing page respect the deployment path", async ({

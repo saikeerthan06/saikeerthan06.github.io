@@ -1,26 +1,64 @@
 ---
-import front from '../assets/made-you.webp';
-import side from '../assets/look.webp';
 import ThemeToggle from './ThemeToggle.astro';
+import leaf from '../assets/universe/leaf.webp';
+import mic from '../assets/universe/mic.webp';
+import chip from '../assets/universe/chip.webp';
+import shield from '../assets/universe/shield.webp';
+import network from '../assets/universe/network.webp';
+
+const satellites = [
+  [mic, 'SynTalk AI'],
+  [chip, 'IoT Weather Station'],
+  [shield, 'X-PHY Connect'],
+  [leaf, 'Flora'],
+  [network, 'BERT'],
+] as const;
+
+// Place the bright stars between the orbits, leaving the type clear.
+const stars = [
+  [10, 28, 23], [85, 16, 16], [77, 97, 26], [24, 87, 13],
+  [102, 61, 12], [47, -10, 11], [-4, 57, 9], [95, 84, 7],
+];
 ---
 <ThemeToggle />
-<div class="backdrop" aria-hidden="true"></div>
-<div class="foyer">
-  <div class="float-panel">
-    <div class="hero-stage">
-      <img class="still-front" width={front.width} height={front.height} src={front.src} alt="A cobalt sculpture spelling MADE YOU" />
-      <img class="still-side" width={side.width} height={side.height} src={side.src} alt="The sculpture spells LOOK" />
-      <canvas hidden role="img" aria-label="A cobalt sculpture spelling MADE YOU"></canvas>
+<div class="universe" aria-hidden="true">
+  <div class="sky">
+    <div class="orbits">
+      <div class="orbit-line"></div>
+      <div class="orbit-line"></div>
+      <div class="orbit-line"></div>
+      {stars.map(([x,y,size], i) => (
+        <svg class="star" style={`left:${x}%;top:${y}%;--size:${size}px;animation-delay:-${i*.37}s`} viewBox="0 0 24 24">
+          <path d="M12 0C13.4 9.1 14.9 10.6 24 12C14.9 13.4 13.4 14.9 12 24C10.6 14.9 9.1 13.4 0 12C9.1 10.6 10.6 9.1 12 0Z"/>
+        </svg>
+      ))}
+      {satellites.map(([image, project]) => (
+        <img data-orbiter={project} src={image.src} width={image.width} height={image.height} alt="" draggable="false" />
+      ))}
     </div>
-    <div class="byline-slot"><button class="turn" type="button" aria-controls="portfolio-sections">Turn me <span class="turn-mark" aria-hidden="true">↻</span></button></div>
+    <div class="intro-name">
+      <p><i>Sai</i> Keerthan</p>
+      <span>AI &amp; Data Engineer</span>
+    </div>
   </div>
 </div>
-<button hidden class="replay" type="button">Replay entrance</button>
-<div class="fold"><div class="page-sheet">
-  <p class="signature">Made by Sai</p>
-  <div id="portfolio-sections"><slot /></div>
-</div></div>
-<p class="sr-only" role="status" data-entrance-status></p>
+<button type="button" class="entrance-control" hidden>
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="replay-icon" d="M3 3v5h5M3.3 8a7 7 0 1 1 .7 6" />
+    <path class="skip-icon" d="m5 4 7 6-7 6zM15 4v12" />
+  </svg>
+  <span>Replay entrance</span>
+</button>
+<div class="signature" aria-hidden="true">
+  <svg viewBox="0 0 48 40" fill="none">
+    <path d="M24 1Q25.5 17.5 39 20Q25.5 22.5 24 39Q22.5 22.5 9 20Q22.5 17.5 24 1Z" fill="currentColor"/>
+    <ellipse transform="rotate(-29 24 20)" cx="24" cy="20" rx="25" ry="7.2" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="7" cy="23" r="2.5" fill="currentColor"/>
+  </svg>
+  Made by Sai
+</div>
+<div id="portfolio-sections"><slot /></div>
+
 <script>
   import { initEntrance } from '../scripts/entrance';
   const root = document.querySelector<HTMLElement>('.portfolio');
@@ -28,74 +66,108 @@ import ThemeToggle from './ThemeToggle.astro';
 </script>
 
 <style is:global>
-  .backdrop {
-    position: absolute; inset: 0; pointer-events: none; z-index: -1;
-    opacity: var(--surface-depth);
-    background: radial-gradient(ellipse at 28% 8%, #e1ded0 0%, #cfcdbe 58%, #bcbcae 100%);
-  }
-  .foyer { position: relative; z-index: 1; height: clamp(282px, 52cqw, 500px); pointer-events: none; }
-  .float-panel {
-    position: absolute; left: 6%; width: 88%; top: var(--panel-top,var(--gutter));
-    transform-origin: 50% 25%; isolation: isolate; pointer-events: auto;
-    padding: 8px 2.4% 0;
-  }
-  .float-panel::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 7px;
-    background: radial-gradient(ellipse at 40% 28%, #fbf7eb, #f0ebdd 82%);
-    border: 1px solid #fff9e9; opacity: var(--surface-depth);
-    box-shadow: 0 23px 36px -14px #45433163, 0 3px 10px #4543312b, inset 0 -1px #c8c3b3;
-  }
-  .hero-stage { height: clamp(150px, 31.5cqw, 290px); }
-  .hero-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-  .hero-stage canvas:active { cursor: grabbing; }
-  .portfolio:is([data-phase="holding"],[data-phase="revealing"],[data-phase="revealed"]) canvas { cursor: default; }
-  .portfolio:is([data-phase="revealing"],[data-phase="revealed"]) .float-panel { pointer-events: none; }
-  .byline-slot { height: 60px; display: grid; place-items: start center; }
-  .turn {
-    align-items: center; display: inline-flex; gap: 9px; padding: 9px 15px;
-    min-height: 44px; border: 1px solid #888676; border-radius: 30px;
-    font-size: 14px; background: transparent;
-  }
-  .turn:hover { background: var(--hover); }
-  .turn .turn-mark { font-size: 19px; line-height: 1; }
-  .signature {
-    margin: 0; padding: 0 0 clamp(20px, 3cqw, 32px); text-align: center;
-    font: italic 400 clamp(27px, 4.4cqw, 40px)/1.2 Baskerville, "Times New Roman", serif;
-    letter-spacing: -.055em; color: var(--ink);
-  }
-.portfolio > .theme-toggle, .replay { position: absolute; top: 8px; z-index: 2; }
-.portfolio > .theme-toggle { left: 5.7%; }
-.replay {
-  display: none; right: 5.7%;
-  min-height: 44px; padding: 7px 0 7px 8px; border: 0; background: transparent;
-  color: var(--muted); font: 12px/1.4 var(--sans);
-  text-decoration: underline; text-underline-offset: 3px;
+.portfolio > .theme-toggle, .entrance-control { position:absolute; top:14px; z-index:3; }
+.portfolio > .theme-toggle { left:5.7%; }
+.entrance-control {
+  right:5.7%; min-height:44px; padding:0; border:0; background:none;
+  display:flex; align-items:center; gap:6px; color:var(--muted); font:13px/1.4 var(--sans);
 }
-.portfolio[data-phase="revealed"] .replay { display: block; }
-:root[data-theme="dark"] .backdrop { background: radial-gradient(ellipse at 28% 8%, #282e40, #101219 74%); }
-:root[data-theme="dark"] .float-panel::before {
-  background: radial-gradient(ellipse at 40% 28%, #343c52, #1d222f 82%);
-  border-color: #484f62;
-  box-shadow: 0 23px 36px -14px #0009, 0 3px 10px #0003, inset 0 -1px #131620;
+.entrance-control:hover { color:var(--accent); }
+.entrance-control svg { width:16px; height:16px; }
+.entrance-control .skip-icon, [data-phase="orbiting"] .replay-icon { display:none; }
+[data-phase="orbiting"] .skip-icon { display:block; }
+.signature {
+  display:flex; align-items:center; justify-content:center; gap:7px; height:72px;
+  font:italic 400 24px/1 Baskerville, "Times New Roman", serif; letter-spacing:-.055em;
 }
-:root[data-theme="dark"] .turn { border-color: #838c9e; }
-:root[data-theme="dark"] .hero-stage { filter: brightness(1.6) saturate(.85); }
-.portfolio {--gutter:clamp(21px,5cqw,48px);--surface-depth:0;}
-.hero-stage {position:relative;}
-.hero-stage img,.hero-stage canvas {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
-.hero-stage .still-front,.portfolio[data-phase="revealed"] .turn {display:none;}
-.portfolio[data-phase="revealed"] .float-panel {transform:scale(.702) translateY(-24px);}
-.portfolio[data-phase="revealed"] .foyer {height:clamp(136px,27cqw,255px);}
-.fold {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;}
-.page-sheet {min-width:0;min-height:0;overflow:clip;}
-[data-entrance-pending] .foyer {height:100svh!important;}
-[data-entrance-pending] .float-panel {top:50%;transform:translateY(-50%)!important;}
-[data-entrance-pending] .portfolio {--surface-depth:1;}
-[data-entrance-pending] .hero-stage .still-front,[data-entrance-pending] .turn {display:inline-flex!important;}
-[data-entrance-pending] :is(.fold,.still-side,.replay) {display:none!important;}
-.portfolio[data-phase="idle"] .still-side,.portfolio[data-phase="turning"] .still-side {display:none;}
-.portfolio[data-phase="idle"] .still-front,.portfolio[data-phase="turning"] .still-front {display:block;}
-.portfolio[data-rendering] .hero-stage img {visibility:hidden;}
-.portfolio:is([data-phase="holding"],[data-phase="revealing"]) .turn {visibility:hidden;}
-@media(max-width:510px){.byline-slot{height:55px;}}
+.signature svg { width:36px; color:var(--blue); }
+
+.universe {
+  display:none; position:fixed; inset:0; z-index:2; place-items:center;
+  user-select:none; -webkit-user-select:none; overflow:hidden;
+  background:radial-gradient(ellipse at center, var(--selected), var(--paper) 74%);
+}
+:is([data-entrance-pending], [data-phase="orbiting"]) .universe { display:grid; }
+[data-entrance-pending] :is(#portfolio-sections,.signature) { visibility:hidden; }
+[data-phase="orbiting"] .signature,
+[data-phase="orbiting"] #portfolio-sections > :not(.pf-about),
+[data-phase="orbiting"] .pf-about-copy > * {
+  --reveal:var(--arrived, 0);
+  opacity:var(--reveal);
+  transform:translateY(calc(22px * (1 - var(--reveal))));
+}
+/* The portrait crosses the full-width paragraph on its way up the phone. */
+@container (max-width:510px) {
+  [data-phase="orbiting"] .pf-about-copy .pf-bio,
+  [data-phase="orbiting"] #portfolio-sections > :not(.pf-about) {
+    --reveal:var(--details, 0);
+  }
+}
+[data-phase="orbiting"] .pf-about { border-color:color-mix(in srgb, var(--rule) calc(100% * var(--arrived, 0)), transparent); }
+[data-phase="orbiting"] .portrait-frame { opacity:0; z-index:2; pointer-events:none; }
+:root[data-theme="dark"] .universe {
+  background:radial-gradient(ellipse at center, #202a45, var(--paper) 74%);
+}
+
+.sky {
+  position:relative; width:min(69vw,116svh,1040px); height:min(38vw,55svh,570px);
+  display:grid; place-items:center;
+}
+.orbits {
+  position:absolute; inset:0; rotate:-9deg; color:var(--blue);
+  --object-size:min(13vw,21svh,182px);
+}
+.orbit-line { position:absolute; inset:0; border-radius:50%; border:1px solid; opacity:.3; }
+.orbit-line:nth-child(2) { inset:8% -4%; rotate:17deg; opacity:.19; }
+.orbit-line:nth-child(3) { inset:-9% 6%; rotate:-8deg; opacity:.25; border-style:dashed; }
+.orbit-line::before,.orbit-line::after {
+  content:""; position:absolute; width:8px; height:8px; background:currentColor; border-radius:50%;
+  top:50%; left:0; transform:translate(-50%,-50%);
+}
+.orbit-line::after { left:85.36%; top:85.36%; }
+.star { position:absolute; fill:currentColor; width:var(--size); translate:-50% -50%; }
+[data-phase="orbiting"] .star { animation:shimmer 1.6s ease-in-out infinite alternate; }
+@keyframes shimmer { from { opacity:.4; scale:.66; } to { opacity:1; scale:1.1; } }
+.orbits img {
+  position:absolute; top:50%; left:50%; width:var(--object-size); opacity:0;
+  filter:drop-shadow(0 9px 7px #3925521c) drop-shadow(0 22px 18px #3d314414);
+  will-change:transform;
+}
+[data-theme="dark"] .orbits img { filter:drop-shadow(0 14px 13px #0006); }
+.intro-name { position:relative; pointer-events:none; text-align:center; }
+.intro-name p {
+  margin:0; font:400 min(8.1vw,13.8svh,125px)/1.08 var(--serif);
+  white-space:nowrap; letter-spacing:-.047em; word-spacing:.03em; padding-right:.04em;
+}
+.intro-name i { color:var(--blue); font-family:Baskerville,"Times New Roman",serif; letter-spacing:-.04em; }
+.intro-name span {
+  display:block; margin-top:clamp(10px,1.3vw,18px); padding-left:.22em; color:var(--muted);
+  font:500 clamp(10px,1vw,14px)/1.4 var(--sans); letter-spacing:.22em; text-transform:uppercase;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .sky { width:73vw; height:min(101vw,53svh); }
+  .orbits { --object-size:22vw; }
+  .orbit-line:nth-child(2) { inset:-4% 9%; rotate:27deg; }
+  .orbit-line:nth-child(3) { inset:4% -5%; rotate:-6deg; }
+  .intro-name p { font-size:9.8vw; }
+  .intro-name span { font-size:clamp(8px,2.1vw,12px); letter-spacing:.16em; }
+  .star { width:calc(var(--size)*.65); }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .sky { height:44svh; width:min(64vw,109svh); }
+  .orbits { --object-size:19svh; }
+  .intro-name p { font-size:min(8vw,12svh); }
+  .intro-name span { font-size:8px; margin-top:5px; }
+}
+@media(max-width:560px) {
+  .signature { font-size:20px; gap:3px; }
+  .signature svg { width:26px; }
+  .entrance-control { gap:4px; font-size:12px; }
+  .entrance-control svg { width:14px; }
+}
+@media(max-width:460px) {
+  .signature { font-size:0; }
+  .signature svg { width:37px; }
+}
 </style>

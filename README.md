@@ -1,6 +1,6 @@
 # Sai Keerthan’s portfolio
 
-A static Astro portfolio with an interactive typographic sculpture, filterable project carousel and grid, internship and hackathon stories, and contact details. The [approved interactive design](docs/portfolio-design-v1.html) is the visual reference.
+A static Astro portfolio with a short animated introduction, filterable project carousel and grid, internship and hackathon stories, and contact details. The [original interactive design](docs/portfolio-design-v1.html) preserves the first version.
 
 ## Local development
 
@@ -33,7 +33,7 @@ The browser suite serves the production build on port 4322. It covers desktop Ch
 - Each file in `src/content/projects/` supplies the card, preview dialog and standalone detail page for one project. Its filename is its URL slug. Use `order` for the homepage position, `card` for the cover treatment and short description, and `preview` for the compact case study. The Markdown body and gallery appear at the standalone URL.
 - Set each project's `topics` to one or more of `ai`, `software`, `data` and `hardware`, for example `topics: [ai, software]`. Both layouts share these filters. The `category` field is the more specific label shown on the card. Filter names and order live in `src/data/projectTopics.ts`.
 - Edit Experience & Activities in `src/data/activities.ts`. Keep entries newest first, grouped by year. The first entry opens in Gallery. Timeline uses the category, organisation, role and date to build its filters and rows. Short stories expand inline. For longer stories, set `page` to a site-relative route and use `story` for the timeline preview. The Flexxon story lives in `src/pages/experience/flexxon.astro`.
-- The entrance controller manages dragging, focus, timing and session storage. The renderer draws the sculpture at a given angle. **Replay entrance** repeats the first visit. Reduced motion, direct section links and graphics failure all lead to the settled portfolio.
+- The five miniatures in `src/assets/universe/` orbit the name in `src/components/Entrance.astro`. The animation in `src/scripts/entrance.ts` moves the About portrait into place. It plays once per tab. A click, scroll or Escape skips it. Direct links and reduced motion go straight to the page. **Replay entrance** shows a still scene for visitors who prefer reduced motion.
 - More information about the artwork and project descriptions is in [the source notes](docs/content-sources.md).
 
 ## GitHub Pages

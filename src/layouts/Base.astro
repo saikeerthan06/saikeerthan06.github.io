@@ -28,17 +28,17 @@ const social = new URL(sitePath('portfolio-preview.jpg'), Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={social} />
-    <meta property="og:image:alt" content="Made by Sai — a cobalt typographic sculpture spelling LOOK." />
+    <meta property="og:image:alt" content="A leaf, microphone, circuit board, shield and neural network orbit Sai Keerthan’s name." />
     <link rel="icon" href={sitePath('favicon.svg')} type="image/svg+xml" />
     <title>{title}</title>
     {home && <script is:inline>
       try {
         const nav = performance.getEntriesByType('navigation')[0];
-        if (!location.hash && nav?.type !== 'back_forward' && !sessionStorage.getItem('sai.entrance.v1')
+        if (!location.hash && nav?.type !== 'back_forward' && !sessionStorage.getItem('sai.entrance.v2')
             && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.dataset.entrancePending = '';
           // If the module cannot load, the server-rendered page is still reachable.
-          setTimeout(() => { delete document.documentElement.dataset.entrancePending; }, 4500);
+          setTimeout(() => { delete document.documentElement.dataset.entrancePending; }, 2000);
         }
       } catch { /* Storage may be unavailable in private browsing. */ }
     </script>}
