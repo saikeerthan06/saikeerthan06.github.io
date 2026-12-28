@@ -1,0 +1,167 @@
+---
+import { Image } from 'astro:assets';
+import reportCover from '../../assets/flexxon-internship-report.png';
+import presentationCover from '../../assets/flexxon-presentation.png';
+import worklogCover from '../../assets/flexxon-worklog-excerpts.png';
+import Header from '../../components/Header.astro';
+import { flexxonInternship as internship } from '../../data/activities';
+import Base from '../../layouts/Base.astro';
+import { sitePath } from '../../lib/urls';
+
+const back = sitePath('#activities');
+const documents = [
+  {
+    title: 'Final internship report',
+    description: 'Seven testing issues, their causes and the fixes I made.',
+    href: sitePath('flexxon/flexxon-internship-report.pdf'),
+    cover: reportCover,
+    length: '2 pages',
+  },
+  {
+    title: 'Final internship presentation',
+    description: 'My work on X-PHY Connect, the challenges I faced and what I learnt from my mentors.',
+    href: sitePath('flexxon/flexxon-presentation.pdf'),
+    cover: presentationCover,
+    length: '31 slides',
+  },
+  {
+    title: 'Worklog reflections',
+    description: 'Six entries tracing my progress from manual testing to handover.',
+    href: sitePath('flexxon/flexxon-worklog-excerpts.pdf'),
+    cover: worklogCover,
+    length: '2 pages',
+  },
+];
+---
+<Base title="X-PHY Connect internship at Flexxon — Sai Keerthan" description={internship.overview}>
+  <Header />
+  <main id="main" class="page-width">
+    <a class="text-link" href={back}><span aria-hidden="true">← </span>Back to Experience &amp; Activities</a>
+    <article>
+      <header>
+        <div>
+          <p class="meta">{internship.date} {internship.year} · {internship.caption}</p>
+          <h1>{internship.title}</h1>
+          <p class="lead">{internship.overview}</p>
+          <a class="text-link jump" href="#documents">View internship documents <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure>
+          <Image src={internship.image} alt={internship.alt} width={1160}
+            widths={[344, 580, 820, 1160, 1600]} sizes="(max-width: 760px) 89vw, min(44vw, 540px)"
+            loading="eager" fetchpriority="high" />
+          <figcaption>With the team at Flexxon</figcaption>
+        </figure>
+      </header>
+
+      <section>
+        <h2>Why two tests failed together</h2>
+        <div>
+          <p>I could run two tests separately and watch both pass. When I ran them back to back, the second one failed. The first test left the app on a screen the second test didn’t expect. That led me to check what each test assumed about the phone before it even started.</p>
+          <p>I built on the team’s existing Appium tests in Python. I added checks for the phone’s starting state so each test could set up what it needed. I also adapted an Android permissions table for iOS to spell out how the app should behave under different combinations of settings.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Running tests overnight</h2>
+        <div>
+          <p>Some tests needed a physical change, like locking the drive or powering down the connected computer. Tapping through the app could only get me so far. I used hardware relays to coordinate those steps with the actions on the iPhone.</p>
+          <p>I wrote shell scripts so I could run a single test while debugging and then chain the tests together for an overnight run. That meant the team could repeat the checks with minimal manual setup.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Supporting cybersecurity research</h2>
+        <div>
+          <p>I also helped the research team collect examples of everyday activity on Ubuntu. I browsed the web, worked with Git and databases, and copied files. These recordings gave the team examples of ordinary computer use for their security testing.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What I took away</h2>
+        <div>
+          <p>Another intern showed me how the drives interacted with the laptops we used for testing. In return, I shared my scripts with him. Explaining how to run them made me notice the steps I’d taken for granted.</p>
+          <p>I documented the changes for the next person working on the tests. If I were to take the project further, I’d link each manual test directly to its automation script, starting conditions and expected result. That would have saved me time when I first inherited the code.</p>
+        </div>
+      </section>
+      <section id="documents" aria-labelledby="documents-heading">
+        <div>
+          <h2 id="documents-heading">Internship documents</h2>
+          <p class="meta">Selected material from my 12 weeks at Flexxon.</p>
+        </div>
+        <ul>
+          {documents.map(({ title, description, href, cover, length }) => (
+            <li>
+              <a class="document" href={href} target="_blank" rel="noopener noreferrer">
+                <Image src={cover} alt="" loading="lazy" />
+                <span>
+                  <strong>{title}<span aria-hidden="true">&nbsp;↗</span></strong>
+                  <span class="description">{description}</span>
+                  <span class="meta">PDF · {length}</span>
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </span>
+              </a>
+              <a class="download" href={href} download aria-label={`Download ${title} (PDF)`} title={`Download ${title} (PDF)`}>
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+    <a class="text-link" href={back}><span aria-hidden="true">← </span>Back to Experience &amp; Activities</a>
+  </main>
+</Base>
+
+<style>
+  main { padding-bottom: 24px; }
+  .text-link { display: inline-block; margin: 16px 0; padding: 12px 0; }
+  .jump { margin: 8px 0 0; }
+  a:hover { color: var(--accent); }
+  header, section { display: grid; gap: 6%; }
+  header {
+    grid-template-columns: 1fr 49%; align-items: center;
+    padding: clamp(8px, 2vw, 24px) 0 clamp(36px, 5vw, 60px);
+  }
+  .meta { font-size: clamp(13px, 1.6vw, 15px); font-weight: 500; color: var(--muted-ink); }
+  h1 {
+    font: 400 clamp(40px, 5.4vw, 66px)/1.01 var(--serif);
+    letter-spacing: -.055em; text-wrap: balance; margin: 14px 0 20px;
+  }
+  .lead, section p { font: 400 clamp(16px, 1.8vw, 18px)/1.6 var(--sans); color: var(--copy); text-wrap: pretty; }
+  figure {
+    padding: clamp(7px, 1vw, 12px) clamp(7px, 1vw, 12px) 0;
+    background: var(--selected); box-shadow: 0 3px 15px #201e181c;
+  }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 9px 0; font: italic 18px/1.25 var(--serif); }
+  section { grid-template-columns: 31% 1fr; padding: clamp(26px, 4vw, 46px) 0; border-top: 1px solid var(--rule); }
+  h2 { font: 600 clamp(24px, 2.7vw, 32px)/1.12 var(--sans); letter-spacing: -.045em; text-wrap: balance; }
+  section p + p { margin-top: 14px; }
+  article { border-bottom: 1px solid var(--rule); }
+  #documents { scroll-margin-top: 20px; }
+  #documents p { margin-top: 12px; max-width: 30ch; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; gap: 14px; align-items: center; }
+  li + li { border-top: 1px solid var(--rule); padding-top: 22px; margin-top: 22px; }
+  .document {
+    display: grid; grid-template-columns: clamp(60px, 7vw, 78px) 1fr; gap: clamp(14px, 2vw, 24px);
+    flex: 1; align-items: center; text-decoration: none;
+  }
+  .document img { border: 1px solid var(--control-line); box-shadow: 0 3px 8px #201e1817; }
+  .document strong { font-size: clamp(17px, 2vw, 21px); letter-spacing: -.035em; text-wrap: balance; }
+  .document:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .description { display: block; margin: 4px 0 6px; color: var(--copy); text-wrap: pretty; }
+  .download {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+    border: 1px solid var(--rule); border-radius: 50%;
+  }
+  .download:hover { background: var(--hover); }
+  @media (max-width: 760px) {
+    header, section { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    header { gap: 24px; }
+    h1 { margin: 10px 0 16px; }
+    #documents p { max-width: none; margin-top: 6px; }
+    li { gap: 8px; }
+    .description { font-size: 14px; }
+  }
+</style>

@@ -403,27 +403,133 @@ for (const [slug, title, repo] of [
   });
 }
 
-test("Experience & Activities leads with Flexxon and keeps the Glasgow project link", async ({ page }) => {
+test("experience gallery starts with Flexxon and supports arrows, thumbnails and keys", async ({ page }) => {
   await page.goto("./#activities");
   const section = page.getByRole("region", { name: "Experience & Activities" });
-  const entries = section.getByRole("article");
-  await expect(entries).toHaveCount(2);
-  await expect(entries.locator("h3")).toHaveText([
-    "QA engineering internship at Flexxon",
-    "University of Glasgow Hackathon",
-  ]);
-  await expect(entries.first()).toContainText("X-PHY Connect");
-  await expect(entries.first().getByRole("img", { name: /X-PHY drive/ })).toBeVisible();
-  await expect(entries.last().getByRole("img", { name: /Hackathon illustration/ })).toBeVisible();
-  await expect(entries.first().locator("figcaption")).toHaveText("March–May 2026 · 12 weeks · Singapore");
-  await expect(entries.last().locator("figcaption")).toHaveText("17 October 2024 · SIT Punggol Campus, Singapore");
-  for (const image of await entries.getByRole("img").all()) {
+  const article = section.getByRole("article");
+  const previous = section.getByRole("button", { name: "Previous experience" });
+  const next = section.getByRole("button", { name: "Next experience" });
+  const flexxon = section.getByRole("button", { name: "Flexxon" });
+  const glasgow = section.getByRole("button", { name: "Glasgow Hackathon" });
+  await expect(section.getByRole("button", { name: "Gallery" })).toHaveAttribute("aria-pressed", "true");
+  await expect(article).toHaveCount(1);
+  await expect(article.getByRole("heading")).toHaveText("QA engineering internship at Flexxon");
+  await expect(article.getByText(/March–May 2026/)).toBeVisible();
+  await expect(article.locator("figcaption")).toHaveText("Singapore · 12 weeks");
+  await expect(previous).toBeDisabled();
+  await expect(flexxon).toHaveAttribute("aria-pressed", "true");
+  const checkArt = async (name: RegExp) => {
+    const image = article.getByRole("img", { name });
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  }
-  await expect(section.locator("button")).toHaveCount(0);
-  await entries.last().getByRole("link", { name: /Explore the hackathon project/ }).click();
+  };
+  await checkArt(/Flexxon sign/);
+  await expect(flexxon.locator("img")).toHaveAttribute("src", /flexxon-team/);
+  await next.click();
+  await expect(next).toBeDisabled();
+  await expect(glasgow).toHaveAttribute("aria-pressed", "true");
+  await expect(article.getByRole("heading")).toHaveText("University of Glasgow Hackathon");
+  await expect(article.getByText(/17 October 2024/)).toBeVisible();
+  await expect(article.locator("figcaption")).toHaveText("SIT Punggol Campus, Singapore");
+  await checkArt(/Hackathon illustration/);
+  await previous.click();
+  await expect(previous).toBeDisabled();
+  await glasgow.click();
+  await glasgow.press("ArrowLeft");
+  await expect(flexxon).toBeFocused();
+  await expect(flexxon).toHaveAttribute("aria-pressed", "true");
+  await flexxon.press("ArrowRight");
+  await expect(glasgow).toBeFocused();
+  await article.getByText("Read my experience").click();
+  await article.getByRole("link", { name: /Explore the hackathon project/ }).click();
   await expect(page).toHaveURL(/\/projects\/glasgow-hackathon\/$/);
+});
+
+test("Flexxon opens a standalone internship page and links back to the album", async ({ page }) => {
+  await page.goto("./#activities");
+  await themeSwitch(page).click();
+  const album = page.locator("#activities");
+  await album.getByRole("link", { name: "Read my experience" }).click();
+  await expect(page).toHaveURL(/\/experience\/flexxon\/$/);
+  await page.reload();
+  await expect(themeSwitch(page)).toBeChecked();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("QA engineering internship at Flexxon");
+  await expect(page.getByText(/I joined Flexxon’s R&D team/)).toBeVisible();
+  await expect(page.getByText(/hardware relays/)).toBeVisible();
+  const photo = page.getByRole("img", { name: /Flexxon sign/ });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth / img.naturalHeight)).toBeCloseTo(4 / 3);
+  await expect(page.getByRole("main")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByRole("link", { name: "Back to Experience & Activities" }).last().click();
+  await expect(page).toHaveURL(/\/#activities$/);
+  await expect(album.getByRole("button", { name: "Flexxon" })).toHaveAttribute("aria-pressed", "true");
+  await expect(album).toBeInViewport();
+});
+
+test("Flexxon document previews and downloads point to the same local PDFs", async ({ page }) => {
+  await page.goto("./experience/flexxon/");
+  await page.getByRole("link", { name: "View internship documents" }).click();
+  const documents = page.getByRole("region", { name: "Internship documents" });
+  await expect(documents).toBeInViewport();
+  await expect(documents.getByRole("listitem")).toHaveCount(3);
+  for (const [name, filename, length] of [
+    ["Final internship report", "flexxon-internship-report.pdf", "2 pages"],
+    ["Final internship presentation", "flexxon-presentation.pdf", "31 slides"],
+    ["Worklog reflections", "flexxon-worklog-excerpts.pdf", "2 pages"],
+  ]) {
+    const open = documents.getByRole("link", { name: new RegExp(`^${name}`) });
+    const save = documents.getByRole("link", { name: `Download ${name} (PDF)` });
+    const url = new URL(`../../flexxon/${filename}`, page.url());
+    await expect(open).toHaveAttribute("href", url.pathname);
+    await expect(open).toContainText(`PDF · ${length}`);
+    await expect(open).toHaveAttribute("target", "_blank");
+    await expect(save).toHaveAttribute("href", url.pathname);
+    await expect(save).toHaveAttribute("download");
+    await expect.poll(() => open.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    const response = await page.request.get(url.href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
+});
+
+test("the timeline filters experiences and shares the open story with the gallery", async ({ page }) => {
+  await page.goto("./#activities");
+  const section = page.getByRole("region", { name: "Experience & Activities" });
+  const button = (name: string) => section.getByRole("button", { name, exact: true });
+  const entries = section.getByRole("article");
+  await button("Timeline").click();
+  await expect(button("Timeline")).toHaveAttribute("aria-pressed", "true");
+  await expect(button("Next experience")).toBeHidden();
+  await expect(entries).toHaveCount(2);
+  await expect(entries.locator("summary")).toContainText(["2026", "2024"]);
+  await button("Competitions").click();
+  await expect(entries).toHaveCount(1);
+  await expect(entries).toHaveAccessibleName("University of Glasgow Hackathon");
+  await entries.locator("summary").click();
+  await expect(entries.getByRole("link")).toBeVisible();
+  await button("Internships").click();
+  await expect(entries).toHaveAccessibleName("QA engineering internship at Flexxon");
+  await expect(entries.locator("summary img")).toHaveAttribute("src", /flexxon-team/);
+  await entries.locator("summary").press("Enter");
+  await button("All").click();
+  const read = entries.first().getByRole("link", { name: "Read my experience" });
+  await expect(read).toHaveAttribute("href", /\/experience\/flexxon\/$/);
+  await entries.last().locator("summary").click();
+  await expect(read).toBeHidden();
+  await themeSwitch(page).click();
+  await expect(button("Timeline")).toHaveAttribute("aria-pressed", "true");
+  await button("Gallery").click();
+  await expect(button("Glasgow Hackathon")).toHaveAttribute("aria-pressed", "true");
+  await expect(entries.getByRole("link", { name: /Explore the hackathon project/ })).toBeVisible();
+  await entries.getByText("Close story").click();
+  await button("Flexxon").click();
+  await button("Timeline").click();
+  await entries.first().locator("summary").click();
+  await expect(entries.last().getByRole("link")).toBeHidden();
+  await read.click();
+  await expect(page).toHaveURL(/\/experience\/flexxon\/$/);
 });
 
 test("direct project URL, standalone gallery and return link work after reload", async ({
@@ -467,6 +573,11 @@ test("project links and all gallery images work without JavaScript", async ({
     await page.goto("./");
     await expect(page.locator(".theme-toggle")).toBeHidden();
     await expect(page.locator(".pf-views, .pf-filters").filter({ visible: true })).toHaveCount(0);
+    const activities = page.locator("#activities");
+    await expect(activities.getByRole("article")).toHaveCount(2);
+    await expect(activities.getByRole("link", { name: "Read my experience" })).toHaveAttribute("href", /\/experience\/flexxon\/$/);
+    await activities.locator("summary").last().click();
+    await expect(activities.getByRole("link", { name: /Explore the hackathon project/ })).toBeVisible();
     await expect(rail(page).getByRole("link")).toHaveCount(slugs.length);
     await page.locator("#safeplant-flora").click();
     await expect(

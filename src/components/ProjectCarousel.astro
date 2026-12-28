@@ -1,4 +1,5 @@
 ---
+import '../styles/viewControls.css';
 import ProjectCard from './ProjectCard.astro';
 import { projectTopics } from '../data/projectTopics';
 import type { Project } from '../lib/projects';
@@ -56,20 +57,6 @@ const filters = [
 .pf-projects { --rail-pad:6%; --rail-gap:clamp(12px,2cqw,21px); padding:clamp(30px,6.5cqw,64px) 0 clamp(20px,4cqw,42px); }
 .pf-work-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:0 var(--rail-pad) clamp(14px,2cqw,22px); }
 .pf-work-title { color:var(--ink); font:400 clamp(36px,6cqw,58px)/1.03 var(--serif); letter-spacing:-.055em; }
-.pf-views, .pf-filters { display:flex; align-items:center; }
-.pf-views { padding:4px; border-radius:40px; background:var(--control); }
-.pf-filters { flex-wrap:wrap; gap:6px; margin:0 var(--rail-pad) clamp(14px,2cqw,22px); }
-.pf-views button, .pf-filters button {
-  display:flex; align-items:center; justify-content:center; gap:7px; min-height:36px;
-  padding:0 15px; border-radius:30px; background:transparent; border:1px solid transparent;
-  font:500 14px/1.25 var(--sans); color:var(--copy); white-space:nowrap;
-  transition:background-color .16s, color .16s;
-}
-.pf-views button[aria-pressed="true"] { background:var(--selected); color:var(--ink); box-shadow:0 1px 3px #28271924; }
-.pf-views svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
-.pf-filters button { border-color:var(--control-line); }
-.pf-filters button[aria-pressed="true"] { color:var(--paper); background:var(--ink); border-color:var(--ink); }
-.pf-filters button span { font-size:.85em; font-variant-numeric:tabular-nums; opacity:.8; }
 .pf-rail { display:flex; align-items:stretch; width:100%; gap:var(--rail-gap); overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-padding-inline:var(--rail-pad); scrollbar-width:none; padding:4px var(--rail-pad); }
 .pf-rail::-webkit-scrollbar { display:none; }
 .pf-card { text-decoration:none; position:relative; display:flex; flex:0 0 41%; min-width:0; flex-direction:column; justify-content:space-between; gap:16px; scroll-snap-align:start; text-align:left; padding:0; border:0; border-radius:clamp(15px,2.6cqw,24px); overflow:hidden; line-height:1.35; color:var(--ink); background:var(--tile); isolation:isolate; }
@@ -148,25 +135,13 @@ const filters = [
 }
 @container (max-width:679px) {
   .pf-rail[data-view="grid"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .pf-views button,.pf-filters button { font-size:13px; gap:5px; padding:0 11px; min-height:38px; }
-  .pf-views svg { width:15px; height:15px; }
-}
-@container (max-width:579px) {
-  .pf-filters { max-width:345px; }
-  .pf-filters button { flex:auto; }
 }
 @container (max-width:520px) {
   .pf-card { flex-basis:92%; gap:15px; }
   .pf-art { height:clamp(148px,44cqw,230px); }
 }
 @container (max-width:350px) {
-  .pf-views button { padding:0 8px; }
-  .pf-views svg { display:none; }
   .pf-rail[data-view="grid"] strong { font-size:14px; }
-}
-@media (hover:hover) {
-  .pf-filters button[aria-pressed="false"]:hover { background:var(--hover); }
-  .pf-views button[aria-pressed="false"]:hover { background:var(--hover); }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .pf-card:not(#ml-training-platform):hover .pf-art img { transform:scale(1.035); }

@@ -2,7 +2,11 @@
 
 The content draws on Sai’s existing portfolio, local project files and coursework repositories. Model scores refer to the evaluation splits in the original work. No project claims clinical validation.
 
-The Flexxon internship entry draws on Sai’s March–May 2026 worklogs and final internship report, especially sections 4.4, 5.4–5.5 and 6.1. The illustration is original portfolio artwork. The reports, internal screenshots and test data stay private.
+The Flexxon internship entry and its full story draw on Sai’s March–May 2026 worklogs and final internship report, including the sections on iOS testing, hardware relays, research data and handover. Sai supplied the team photo.
+
+The PDFs in `public/flexxon/` are portfolio editions. The report reproduces five rows from “Major Deliverables”, seven from “Key Technical Issues & Solutions” and a quotation about overnight tests. The worklog reproduces one dated quotation per fortnight from the cumulative Week 12 document. Brief summaries provide context.
+
+The final presentation comes from Sai’s 36-slide internship PowerPoint. Its PDF keeps 31 slides, omitting original slides 9, 15, 17, 21 and 22 with duplicate material, internal charts or screenshots. The cover omits student and supervisor details. The remaining technical slides use the original template and reflow the text where screenshots were removed. The original Office files, speaker notes, internal screenshots and test data stay private.
 
 | Project | Source | Editorial notes |
 | --- | --- | --- |

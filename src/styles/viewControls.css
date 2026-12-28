@@ -1,0 +1,30 @@
+.pf-views, .pf-filters { display:flex; align-items:center; }
+.pf-views { padding:4px; border-radius:40px; background:var(--control); }
+.pf-filters { flex-wrap:wrap; gap:6px; margin:0 var(--rail-pad, 0) clamp(14px,2cqw,22px); }
+.pf-views button, .pf-filters button {
+  display:flex; align-items:center; justify-content:center; gap:7px; min-height:36px;
+  padding:0 15px; border-radius:30px; background:transparent; border:1px solid transparent;
+  font:500 14px/1.25 var(--sans); color:var(--copy); white-space:nowrap;
+  transition:background-color .16s, color .16s;
+}
+.pf-views button[aria-pressed="true"] { background:var(--selected); color:var(--ink); box-shadow:0 1px 3px #28271924; }
+.pf-views svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
+.pf-filters button { border-color:var(--control-line); }
+.pf-filters button[aria-pressed="true"] { color:var(--paper); background:var(--ink); border-color:var(--ink); }
+.pf-filters button span { font-size:.85em; font-variant-numeric:tabular-nums; opacity:.8; }
+@container (max-width:679px) {
+  .pf-views button,.pf-filters button { font-size:13px; gap:5px; padding:0 11px; min-height:38px; }
+  .pf-views svg { width:15px; height:15px; }
+}
+@container (max-width:579px) {
+  .pf-filters { max-width:345px; }
+  .pf-filters button { flex:auto; }
+}
+@container (max-width:350px) {
+  .pf-views button { padding:0 8px; }
+  .pf-views svg { display:none; }
+}
+@media (hover:hover) {
+  .pf-filters button[aria-pressed="false"]:hover { background:var(--hover); }
+  .pf-views button[aria-pressed="false"]:hover { background:var(--hover); }
+}
