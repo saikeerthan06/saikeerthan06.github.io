@@ -1,18 +1,24 @@
 ---
+import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
-import leaf from '../assets/universe/leaf.webp';
-import mic from '../assets/universe/mic.webp';
+import safeplant from '../assets/universe/safeplant-plus.png';
+import syntalk from '../assets/syntalk-logo.png';
+import munkart from '../assets/universe/munkart-logo.png';
+import aimestics from '../assets/aimestics-logo.jpg';
+import aimesticsDark from '../assets/aimestics-logo-dark.jpg';
 import chip from '../assets/universe/chip.webp';
 import shield from '../assets/universe/shield.webp';
 import network from '../assets/universe/network.webp';
 
-const satellites = [
-  [mic, 'SynTalk AI'],
-  [chip, 'IoT Weather Station'],
-  [shield, 'X-PHY Connect'],
-  [leaf, 'Flora'],
-  [network, 'BERT'],
-] as const;
+const satellites: { project: string; image: ImageMetadata; logoWidth?: number; dark?: ImageMetadata }[] = [
+  { project: 'SynTalk AI', image: syntalk, logoWidth: 320 },
+  { project: 'IoT Weather Station', image: chip },
+  { project: 'AIMestics', image: aimestics, logoWidth: 420, dark: aimesticsDark },
+  { project: 'X-PHY Connect', image: shield },
+  { project: 'SafePlant+', image: safeplant, logoWidth: 560 },
+  { project: 'BERT', image: network },
+  { project: 'MunKart', image: munkart, logoWidth: 460 },
+];
 
 // Place the bright stars between the orbits, leaving the type clear.
 const stars = [
@@ -32,8 +38,15 @@ const stars = [
           <path d="M12 0C13.4 9.1 14.9 10.6 24 12C14.9 13.4 13.4 14.9 12 24C10.6 14.9 9.1 13.4 0 12C9.1 10.6 10.6 9.1 12 0Z"/>
         </svg>
       ))}
-      {satellites.map(([image, project]) => (
-        <img data-orbiter={project} src={image.src} width={image.width} height={image.height} alt="" draggable="false" />
+      {satellites.map(({ project, image, logoWidth, dark }) => (
+        <span data-orbiter={project} class:list={['orbiter', { 'orbit-logo': logoWidth }]}>
+          {logoWidth ? (
+            <Image src={image} width={logoWidth} format="webp" quality={90} loading="eager" alt="" draggable="false" />
+          ) : (
+            <img src={image.src} width={image.width} height={image.height} alt="" draggable="false" />
+          )}
+          {dark && <Image src={dark} width={logoWidth} format="webp" quality={90} loading="eager" alt="" draggable="false" />}
+        </span>
       ))}
     </div>
     <div class="intro-name">
@@ -128,12 +141,31 @@ const stars = [
 .star { position:absolute; fill:currentColor; width:var(--size); translate:-50% -50%; }
 [data-phase="orbiting"] .star { animation:shimmer 1.6s ease-in-out infinite alternate; }
 @keyframes shimmer { from { opacity:.4; scale:.66; } to { opacity:1; scale:1.1; } }
-.orbits img {
-  position:absolute; top:50%; left:50%; width:var(--object-size); opacity:0;
+.orbiter {
+  position:absolute; top:50%; left:50%; width:var(--object-size); aspect-ratio:1; opacity:0;
   filter:drop-shadow(0 9px 7px #3925521c) drop-shadow(0 22px 18px #3d314414);
   will-change:transform;
 }
-[data-theme="dark"] .orbits img { filter:drop-shadow(0 14px 13px #0006); }
+[data-theme="dark"] .orbiter { filter:drop-shadow(0 14px 13px #0006); }
+.orbiter img { display:block; width:100%; }
+.orbit-logo {
+  width:calc(var(--object-size) * .72); border-radius:21%; overflow:hidden;
+  box-shadow:0 3px 0 #13193733;
+}
+.orbit-logo::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:inset 0 1px 2px #fff5, inset 0 -3px 5px #0002, inset 0 0 0 1px #82879a33;
+}
+.orbit-logo img {
+  position:absolute; top:50%; left:50%; translate:-50% -50%; max-width:none; width:118%;
+}
+/* Frame the standalone app icon inside the original slide artwork. */
+[data-orbiter="SafePlant+"] img { width:206%; translate:-49.4% -50.3%; }
+[data-orbiter="MunKart"] { width:calc(var(--object-size) * .89); aspect-ratio:1.25; border-radius:18% / 22%; }
+[data-orbiter="MunKart"] img { width:141%; }
+[data-orbiter="AIMestics"] { width:var(--object-size); aspect-ratio:1.45; border-radius:15% / 22%; }
+:root:not([data-theme="dark"]) .orbit-logo img + img,
+:root[data-theme="dark"] .orbit-logo img:not(:last-child) { display:none; }
 .intro-name { position:relative; pointer-events:none; text-align:center; }
 .intro-name p {
   margin:0; font:400 min(8.1vw,13.8svh,125px)/1.08 var(--serif);

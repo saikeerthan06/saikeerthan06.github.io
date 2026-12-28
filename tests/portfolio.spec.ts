@@ -629,6 +629,13 @@ test("reduced motion opens About immediately and supports a static replay", asyn
   ).toBe(true);
   await replayEntrance(page).click();
   await expect(page.locator(".universe")).toBeVisible();
+  const logo = (project: string) => page.locator(`[data-orbiter="${project}"] img:visible`);
+  await expect(logo("SynTalk AI")).toHaveAttribute("src", /syntalk-logo/);
+  await expect(logo("SafePlant+")).toHaveAttribute("src", /safeplant-plus/);
+  await expect(logo("MunKart")).toHaveAttribute("src", /munkart-logo/);
+  await expect(logo("AIMestics")).toHaveAttribute("src", /aimestics-logo\./);
+  await themeSwitch(page).click();
+  await expect(logo("AIMestics")).toHaveAttribute("src", /aimestics-logo-dark/);
   // No automatic transition after the usual entrance duration.
   await page.clock.fastForward(5000);
   await skipEntrance(page).click();
@@ -651,7 +658,7 @@ async function openTimedEntrance(page: Page) {
   await page.goto("./");
 }
 
-test("five project symbols orbit, reveal About automatically and replay only on request in the same tab", async ({
+test("seven project symbols orbit, reveal About automatically and replay only on request in the same tab", async ({
   page,
   context,
 }) => {
@@ -660,7 +667,7 @@ test("five project symbols orbit, reveal About automatically and replay only on 
   const objects = stage.locator("[data-orbiter]");
   await expect(phase(page)).toHaveAttribute("data-phase", "orbiting");
   await expect(skipEntrance(page)).toBeVisible();
-  await expect(objects).toHaveCount(5);
+  await expect(objects).toHaveCount(7);
   const position = () => objects.first().evaluate((el) => {
     const { x, y } = el.getBoundingClientRect();
     return [Math.round(x), Math.round(y)];
@@ -708,8 +715,8 @@ test("About opens if the browser suspends animation frames", async ({ page }) =>
 
 test("the orbit closes on the About portrait and a click opens the page immediately", async ({ page }) => {
   await openTimedEntrance(page);
-  const objects = page.locator("[data-orbiter], .pf-portrait");
-  await expect(objects).toHaveCount(6);
+  const objects = page.locator("[data-orbiter] img:visible, .pf-portrait");
+  await expect(objects).toHaveCount(8);
   await objects.evaluateAll((images: HTMLImageElement[]) => Promise.all(images.map(image => image.decode())));
 
   await page.clock.fastForward(2016);

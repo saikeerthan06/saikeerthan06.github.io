@@ -2,7 +2,7 @@
 
 The content draws on Sai’s existing portfolio, local project files and coursework repositories. Model scores refer to the evaluation splits in the original work. No project claims clinical validation.
 
-The entrance uses five original 3D renders. The leaf represents Flora, the microphone represents SynTalk AI, the circuit board represents the IoT Weather Station, the shield represents X-PHY Connect and the neural network represents BERT. The animation uses the same portrait as About. The social preview captures the still version of the entrance.
+The entrance uses the standalone SafePlant+ icon from slide 1 of the SafePlant+ presentation and the MunKart logo from slide 4 of the team’s EEP presentation. SynTalk AI and AIMestics reuse the project cards’ original logos. Three 3D renders represent the IoT Weather Station (circuit board), X-PHY Connect (shield) and BERT (neural network). The animation uses the same portrait as About. The social preview captures the still version of the entrance.
 
 The Flexxon internship entry and its full story draw on Sai’s March–May 2026 worklogs and final internship report, including the sections on iOS testing, hardware relays, research data and handover. Sai supplied the team photo.
 
