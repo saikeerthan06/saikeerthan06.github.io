@@ -1,15 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#2b2251">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="var(--ink, #2b2251)">
   <title>Two tasks in the résumé project</title>
-  <rect width="840" height="560" fill="#f7f2ff"/>
+  <style>
+    :root:target { --ink: #f4efff; --paper: #242637; --task1: #443967; --task2: #224c50; }
+  </style>
+  <rect width="840" height="560" fill="var(--paper, #f7f2ff)"/>
   <text x="48" y="74" font-size="42" font-weight="bold">Two ways to read a résumé</text>
   <g transform="translate(48 119)">
-    <rect width="744" height="173" fill="#e5dbfa" rx="20"/>
+    <rect width="744" height="173" fill="var(--task1, #e5dbfa)" rx="20"/>
     <text x="28" y="52" font-weight="bold" font-size="33">Which résumés are similar?</text>
     <text x="28" y="103">Compare document vectors using cosine</text>
     <text x="28" y="138">similarity, then rank the closest matches.</text>
   </g>
   <g transform="translate(48 321)">
-    <rect width="744" height="173" fill="#c0e8de" rx="20"/>
+    <rect width="744" height="173" fill="var(--task2, #c0e8de)" rx="20"/>
     <text x="28" y="52" font-weight="bold" font-size="33">Which category fits this résumé?</text>
     <text x="28" y="103">Fine-tune BERT on labelled examples, then</text>
     <text x="28" y="138">choose the highest-scoring category.</text>

@@ -1,18 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#203151">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="var(--ink, #203151)">
   <title>PySpark regression on log-transformed salaries</title>
-  <rect width="840" height="560" fill="#fffaf1"/>
+  <style>
+    :root:target { --ink: #e8efff; --paper: #1a2a40; --bar: #394861; --ridge: #759ade; --forest: #8cb1fa; --trees: #accdff; }
+  </style>
+  <rect width="840" height="560" fill="var(--paper, #fffaf1)"/>
   <text x="52" y="70" font-size="41" font-weight="bold">PySpark model comparison</text>
   <text x="52" y="116">Test R² on log-transformed salary</text>
   <text x="52" y="193">Ridge regression</text>
-  <rect x="52" y="211" width="620" height="34" rx="5" fill="#e0dcd3"/>
-  <rect x="52" y="211" width="462.89" height="34" rx="5" fill="#7183be"/>
+  <rect x="52" y="211" width="620" height="34" rx="5" fill="var(--bar, #e0dcd3)"/>
+  <rect x="52" y="211" width="462.89" height="34" rx="5" fill="var(--ridge, #7183be)"/>
   <text x="690" y="238" font-weight="bold">0.7466</text>
   <text x="52" y="313">Random forest</text>
-  <rect x="52" y="331" width="620" height="34" rx="5" fill="#e0dcd3"/>
-  <rect x="52" y="331" width="484.03" height="34" rx="5" fill="#4561af"/>
+  <rect x="52" y="331" width="620" height="34" rx="5" fill="var(--bar, #e0dcd3)"/>
+  <rect x="52" y="331" width="484.03" height="34" rx="5" fill="var(--forest, #4561af)"/>
   <text x="690" y="358" font-weight="bold">0.7807</text>
   <text x="52" y="433">Gradient-boosted trees</text>
-  <rect x="52" y="451" width="620" height="34" rx="5" fill="#e0dcd3"/>
-  <rect x="52" y="451" width="497.05" height="34" rx="5" fill="#193c89"/>
+  <rect x="52" y="451" width="620" height="34" rx="5" fill="var(--bar, #e0dcd3)"/>
+  <rect x="52" y="451" width="497.05" height="34" rx="5" fill="var(--trees, #193c89)"/>
   <text x="690" y="478" font-weight="bold">0.8017</text>
 </svg>

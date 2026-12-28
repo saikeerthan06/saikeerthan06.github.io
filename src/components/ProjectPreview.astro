@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import ProjectImage from './ProjectImage.astro';
 import { formatDate, projectUrl, type Project } from '../lib/projects';
 import { sitePath } from '../lib/urls';
 interface Props { project: Project }
@@ -15,8 +15,8 @@ const paired = companion && primary.height > primary.width && companion.src.heig
     <p class="pf-detail-intro">{preview?.intro ?? summary}</p>
     <figure>
       <div class:list={{ 'preview-phones': paired }}>
-        <Image src={primary} widths={[320, 560, 880]} sizes={paired ? '160px' : '(max-width:610px) 80vw, 370px'} alt={preview?.alt ?? cover.alt} />
-        {paired && <Image src={companion.src} widths={[320, 560]} sizes="160px" alt={companion.alt} />}
+        <ProjectImage src={primary} widths={[320, 560, 880]} sizes={paired ? '160px' : '(max-width:610px) 80vw, 370px'} alt={preview?.alt ?? cover.alt} />
+        {paired && <ProjectImage src={companion.src} widths={[320, 560]} sizes="160px" alt={companion.alt} />}
       </div>
       <figcaption>{preview?.caption ?? cover.caption}</figcaption>
     </figure>

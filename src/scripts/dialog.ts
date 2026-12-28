@@ -1,3 +1,5 @@
+import { syncArtwork } from './theme';
+
 export function initProjectDialog() {
   const dialog = document.querySelector<HTMLDialogElement>('[data-project-dialog]');
   const content = dialog?.querySelector<HTMLElement>('[data-dialog-content]');
@@ -40,6 +42,7 @@ export function initProjectDialog() {
   const show = (detail: HTMLElement, homeScroll: number, railScroll: number) => {
     history.scrollRestoration = 'manual';
     content.replaceChildren(detail.cloneNode(true));
+    syncArtwork(content);
 
     if (!dialog.open) {
       scrollPosition = homeScroll;

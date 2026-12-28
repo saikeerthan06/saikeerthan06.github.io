@@ -8,6 +8,7 @@ summary: For my final-year project at Nanyang Polytechnic, I worked on a prototy
 card:
   description: My final-year project on masking facial features and aligning before-and-after photos.
   image: ../../assets/aimestics-logo.jpg
+  darkImage: ../../assets/aimestics-logo-dark.jpg
 preview:
   intro: Two photos of the same person can look quite different just because the camera moved closer. My final-year project explored how to make those comparisons easier.
   heading: Matching the scale

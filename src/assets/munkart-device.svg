@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="white">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="white">
   <title>MunKart display reconstruction</title>
-  <rect width="960" height="540" fill="#f4c38b"/>
+  <style>
+    :root:target { --background: #603b22; --waves: #ffbd78; --shadow: #33222b; }
+  </style>
+  <rect width="960" height="540" fill="var(--background, #f4c38b)"/>
   <g transform="translate(465 263) rotate(-7)">
-    <rect x="-268" y="-197" width="536" height="430" rx="52" fill="#bd7246"/>
+    <rect x="-268" y="-197" width="536" height="430" rx="52" fill="var(--shadow, #bd7246)"/>
     <rect x="-268" y="-217" width="536" height="432" rx="52" fill="#252e3e" stroke="#111725" stroke-width="7"/>
     <rect x="-232" y="-185" width="464" height="349" rx="14" fill="#101928"/>
     <g transform="translate(-222 -178) scale(1.39)" font-size="13">
@@ -31,5 +34,5 @@
     <text x="-74" y="33" fill="#26354a" font-weight="bold">RFID</text>
     <path d="M29 0q17 14 0 30M45-7q22 21 0 44M61-14q29 29 0 58" fill="none" stroke="#26354a" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <path d="M784 178q43 51 0 102M811 161q58 68 0 136M839 143q72 86 0 172" stroke="#a9522e" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M784 178q43 51 0 102M811 161q58 68 0 136M839 143q72 86 0 172" stroke="var(--waves, #a9522e)" stroke-width="10" fill="none" stroke-linecap="round"/>
 </svg>

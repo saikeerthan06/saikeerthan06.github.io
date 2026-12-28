@@ -1,13 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" font-family="Helvetica Neue,Arial,sans-serif" fill="#242c46">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" font-family="Helvetica Neue,Arial,sans-serif" fill="var(--ink, #242c46)">
   <title>R² by neural network and measurement</title>
-  <rect width="840" height="600" fill="#fffaf0"/>
+  <style>
+    :root:target { --ink: #edf1ff; --paper: #1e293f; --grid: #485575; --temperature: #8db4ff; --humidity: #ff9466; }
+  </style>
+  <rect width="840" height="600" fill="var(--paper, #fffaf0)"/>
   <text x="44" y="72" font-size="44" font-weight="bold" letter-spacing="-1.6">Neural network comparison</text>
   <g font-size="29">
-    <circle cx="56" cy="130" r="12" fill="#364f9a"/>
+    <circle cx="56" cy="130" r="12" fill="var(--temperature, #364f9a)"/>
     <text x="82" y="140">Temperature</text>
-    <circle cx="325" cy="130" r="12" fill="#c54b22"/>
+    <circle cx="325" cy="130" r="12" fill="var(--humidity, #c54b22)"/>
     <text x="350" y="140">Relative humidity</text>
-    <path d="M210 180V517 M460 180V517 M710 180V517" stroke="#d7d0bd" stroke-width="2"/>
+    <path d="M210 180V517 M460 180V517 M710 180V517" stroke="var(--grid, #d7d0bd)" stroke-width="2"/>
     <g text-anchor="middle">
       <text x="210" y="561">0</text><text x="460" y="561">0.5</text><text x="710" y="561">1.0</text>
     </g>
@@ -18,8 +21,8 @@
       <text x="44" y="479">Smaller</text>
     </g>
     <!-- 500 units per R² point. Each bar starts at zero. -->
-    <path stroke="#364f9a" stroke-width="30" d="M210 211h411 M210 330h382.5 M210 449h409.5"/>
-    <path stroke="#c54b22" stroke-width="30" d="M210 253h370 M210 372h349.5 M210 491h359"/>
+    <path stroke="var(--temperature, #364f9a)" stroke-width="30" d="M210 211h411 M210 330h382.5 M210 449h409.5"/>
+    <path stroke="var(--humidity, #c54b22)" stroke-width="30" d="M210 253h370 M210 372h349.5 M210 491h359"/>
     <text x="635" y="221">0.822</text><text x="594" y="263">0.740</text>
     <text x="606" y="340">0.765</text><text x="573" y="382">0.699</text>
     <text x="633" y="459">0.819</text><text x="583" y="501">0.718</text>

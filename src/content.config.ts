@@ -19,7 +19,9 @@ const projects = defineCollection({
       topics: z.array(z.enum(projectTopics.map(topic => topic.id))).min(1),
       summary: z.string().min(1),
       tags: z.array(z.string().min(1)).min(1),
-      card: z.object({ description: z.string().min(1), image: image().optional() }).optional(),
+      card: z.object({
+        description: z.string().min(1), image: image().optional(), darkImage: image().optional(),
+      }).optional(),
       preview: z.object({
         intro: z.string().min(1), heading: z.string().min(1), body: z.string().min(1),
         image: image().optional(), alt: z.string().min(1).optional(), caption: z.string().min(1).optional(),

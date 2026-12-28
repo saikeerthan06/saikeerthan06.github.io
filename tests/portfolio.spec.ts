@@ -21,6 +21,73 @@ const rail = (page: Page) => page.locator("[data-project-rail]");
 const offset = (page: Page) => rail(page).evaluate((el) => el.scrollLeft);
 const phase = (page: Page) => page.locator(".portfolio");
 const dialog = (page: Page) => page.getByRole("dialog");
+const themeSwitch = (page: Page) => page.getByRole("switch", { name: "Dark mode" });
+
+test("the theme switch mirrors Replay entrance and keeps the selected projects", async ({ page }) => {
+  await page.goto("./");
+  const toggle = themeSwitch(page);
+  const replay = page.getByRole("button", { name: "Replay entrance" });
+  await expect(toggle).toBeVisible();
+  await expect(toggle).not.toBeChecked();
+  const left = (await toggle.boundingBox())!;
+  const right = (await replay.boundingBox())!;
+  expect(left.x + left.width).toBeLessThan(right.x);
+  expect(left.y + left.height / 2).toBeCloseTo(right.y + right.height / 2, 0);
+  await page.getByRole("button", { name: "Grid", exact: true }).click();
+  const software = page.getByRole("button", { name: "Software" });
+  await software.click();
+  await toggle.press("Space");
+  await expect(toggle).toBeChecked();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await expect(software).toHaveAttribute("aria-pressed", "true");
+  await expect(rail(page)).toHaveAttribute("data-view", "grid");
+  const logo = page.locator("#aimestics img:visible");
+  await expect(logo).toHaveAttribute("src", /aimestics-logo-dark/);
+  await logo.scrollIntoViewIfNeeded();
+  await expect.poll(() => logo.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await page.reload();
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await page.reload();
+  await expect(toggle).not.toBeChecked();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+});
+
+test("dark mode follows previews, article artwork, station readings, slides and the 404 page", async ({ page }) => {
+  await page.goto("./");
+  await themeSwitch(page).click();
+  await page.locator("#glasgow-hackathon").click();
+  await expect(dialog(page)).toHaveCSS("color-scheme", "dark");
+  await expect(dialog(page).locator("figure img")).toHaveAttribute("src", /#dark$/);
+  await dialog(page).getByRole("link", { name: "Read full project" }).click();
+  await expect(themeSwitch(page)).toBeChecked();
+  const graph = page.locator("[data-gallery-slide]:visible img");
+  await expect(graph).toHaveAttribute("src", /#dark$/);
+  await expect(page.locator("[data-gallery-slide]:visible a")).toHaveAttribute("href", /#dark$/);
+  await themeSwitch(page).click();
+  await expect(graph).not.toHaveAttribute("src", /#dark$/);
+  await themeSwitch(page).click();
+  await page.goto("projects/iot-weather-station/");
+  await expect(page.locator(".plot:visible")).toHaveCSS("color", "rgb(117, 222, 203)");
+  await page.goto(safeplant + "presentation/");
+  await expect(themeSwitch(page)).toBeChecked();
+  await page.goto("404.html");
+  await expect(themeSwitch(page)).toBeChecked();
+  await themeSwitch(page).click();
+  await page.goto("./");
+  await expect(themeSwitch(page)).not.toBeChecked();
+});
+
+test("switching themes works when local storage is blocked", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", { get() { throw new Error("Storage unavailable"); } });
+  });
+  await page.goto("./");
+  await themeSwitch(page).click();
+  await expect(themeSwitch(page)).toBeChecked();
+  await themeSwitch(page).click();
+  await expect(themeSwitch(page)).not.toBeChecked();
+});
 
 test("the four sections, project artwork and contact links match the settled design", async ({
   page,
@@ -43,7 +110,7 @@ test("the four sections, project artwork and contact links match the settled des
       .locator(".pf-card")
       .evaluateAll((cards) => cards.map((card) => card.id)),
   ).toEqual(slugs);
-  for (const img of await page.locator(".pf-art img, .pf-portrait").all()) {
+  for (const img of await page.locator(".pf-art img:visible, .pf-portrait").all()) {
     await img.scrollIntoViewIfNeeded();
     await expect
       .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
@@ -249,7 +316,7 @@ test("AIMestics follows SayLess AI and opens the alignment and masking gallery",
   await page.goto("./#work");
   const card = rail(page).getByRole("link").nth(1);
   await expect(card).toHaveAccessibleName("Learn more about AIMestics");
-  await expect(card.locator("img")).toHaveAttribute("src", /aimestics-logo/);
+  await expect(card.locator("img:visible")).toHaveAttribute("src", /aimestics-logo\./);
   await card.click();
   await expect(dialog(page).getByRole("heading", { name: "Matching the scale" })).toBeVisible();
   await dialog(page).getByRole("link", { name: "Read full project" }).click();
@@ -387,6 +454,7 @@ test("project links and all gallery images work without JavaScript", async ({
   try {
     const page = await context.newPage();
     await page.goto("./");
+    await expect(page.locator(".theme-toggle")).toBeHidden();
     await expect(page.locator(".pf-views, .pf-filters").filter({ visible: true })).toHaveCount(0);
     await expect(rail(page).getByRole("link")).toHaveCount(slugs.length);
     await page.locator("#safeplant-flora").click();

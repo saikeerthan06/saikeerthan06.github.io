@@ -28,6 +28,7 @@ The browser suite serves the production build on port 4322. It covers desktop Ch
 
 ## Editing the portfolio
 
+- The sun and moon switch defaults to light mode and saves the visitor’s choice in `localStorage` under `sai.theme`. Shared colours live in `src/styles/global.css`. Use `card.darkImage` for alternate artwork or `:root:target` on an SVG with `id="dark"` for a second palette.
 - Edit the introduction and contact links in `src/pages/index.astro`. The portrait and project artwork live in `src/assets/`.
 - Each file in `src/content/projects/` supplies the card, preview dialog and standalone detail page for one project. Its filename is its URL slug. Use `order` for the homepage position, `card` for the cover treatment and short description, and `preview` for the compact case study. The Markdown body and gallery appear at the standalone URL.
 - Set each project's `topics` to one or more of `ai`, `software`, `data` and `hardware`, for example `topics: [ai, software]`. Both layouts share these filters. The `category` field is the more specific label shown on the card. Filter names and order live in `src/data/projectTopics.ts`.

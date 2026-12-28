@@ -13,6 +13,15 @@ const social = new URL(sitePath('portfolio-preview.jpg'), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f1eddf" />
+    <script is:inline>
+      // Apply a saved preference before paint, including on direct project links.
+      try {
+        if (localStorage.getItem('sai.theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#15171c';
+        }
+      } catch { /* Light mode is the default when storage is unavailable. */ }
+    </script>
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

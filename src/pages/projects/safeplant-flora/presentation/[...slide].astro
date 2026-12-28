@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import ThemeToggle from '../../../../components/ThemeToggle.astro';
 import slides from '../../../../data/safeplant-slides.json';
 import { sitePath } from '../../../../lib/urls';
 
@@ -18,7 +19,10 @@ const video = slide.video;
 ---
 <Base title={`${slide.title} · SafePlant+ & Flora presentation`} description="The SafePlant+ & Flora project presentation and application demos.">
   <main id="main" class="viewer">
-    <a class="text-link" href={project}>← Back to SafePlant+ &amp; Flora</a>
+    <div class="viewer-tools">
+      <ThemeToggle />
+      <a class="text-link" href={project}>← Back to SafePlant+ &amp; Flora</a>
+    </div>
     <header>
       <p>Slide {number} of {slides.length}</p>
       <h1>{slide.title}</h1>
@@ -51,10 +55,11 @@ const video = slide.video;
 </Base>
 <style>
   .viewer { width: min(1120px, 94%); margin: 24px auto 48px; }
+  .viewer-tools { display: flex; align-items: center; gap: 14px; }
   header { margin: 20px 0 12px; }
   header p { color: var(--muted); }
   h1 { font: 400 clamp(26px, 4vw, 42px)/1.15 var(--serif); }
-  .stage { position: relative; background: white; }
+  .stage { position: relative; background: var(--panel); }
   .stage img { display: block; width: 100%; }
   video { position: absolute; background: black; }
   .controls { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; padding: 14px 0; }

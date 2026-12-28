@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
   <title>Two looping arrows around a shopping bag</title>
+  <style>
+    :root:target { --top: #1b4946; --base: #377669; }
+  </style>
   <defs>
     <linearGradient id="paper" x2=".25" y2="1">
       <stop stop-color="#ffb66b"/><stop offset="1" stop-color="#ff7548"/>
     </linearGradient>
     <linearGradient id="floor" x2="0" y2="1">
-      <stop stop-color="#b6dfd4"/><stop offset="1" stop-color="#7ac4b6"/>
+      <stop stop-color="var(--top, #b6dfd4)"/><stop offset="1" stop-color="var(--base, #7ac4b6)"/>
     </linearGradient>
     <path id="spark" d="M0-42Q4-4 35 0Q4 4 0 42Q-4 4-35 0Q-4-4 0-42"/>
   </defs>

@@ -1,9 +1,11 @@
 ---
 import { sitePath } from '../lib/urls';
+import ThemeToggle from './ThemeToggle.astro';
 const { home = false } = Astro.props;
 const anchor = (id: string) => `${home ? '' : sitePath()}#${id}`;
 ---
 <header class="site-header page-width">
+  <ThemeToggle />
   <a class="wordmark" href={sitePath()} aria-label="Sai Keerthan, home">Sai Keerthan</a>
   <nav aria-label="Main navigation">
     <a href={anchor('work')}>Work</a>

@@ -39,7 +39,7 @@ const projects = await getProjects();
 }
 .pf-about-copy { grid-area: copy; }
 .pf-about h2 {
-  margin: 0 0 clamp(9px,1.6cqw,18px); color: #4c5045;
+  margin: 0 0 clamp(9px,1.6cqw,18px); color: var(--muted);
   font: 500 13px/1.4 var(--sans);
 }
 .pf-name {
@@ -47,7 +47,7 @@ const projects = await getProjects();
   letter-spacing: -.065em;
 }
 .pf-bio {
-  margin: 0; max-width: 37ch; color: #41443b;
+  margin: 0; max-width: 37ch; color: var(--copy);
   font: 400 clamp(15px,1.8cqw,18px)/1.55 var(--sans);
 }
 .pf-portrait {
@@ -64,9 +64,9 @@ const projects = await getProjects();
 }
 .pf-contact a {
   display: inline-flex; align-items: center; min-height: 40px; color: inherit;
-  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #848778;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--muted);
 }
-.pf-contact a:hover {color:#323fa1; text-decoration-color:currentColor;}
+.pf-contact a:hover {color:var(--accent); text-decoration-color:currentColor;}
 .pf-contact .pf-mail { font: 400 clamp(16px,2.1cqw,22px)/1.4 var(--sans); }
 .pf-contact nav { display:flex; gap:18px; font-size:14px; }
 @container(max-width:510px) {

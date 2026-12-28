@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="630" viewBox="0 0 840 630" fill="#21395c" font-family="Helvetica Neue,Arial,sans-serif">
+<svg id="dark" xmlns="http://www.w3.org/2000/svg" width="840" height="630" viewBox="0 0 840 630" fill="var(--ink, #21395c)" font-family="Helvetica Neue,Arial,sans-serif">
   <title>Customer mix by number of orders</title>
+  <style>
+    :root:target { --ink: #eef4ff; --paper: #1a293a; --line: #44536b; --buyers: #79a4df; --repeat: #ff7e56; --repeatLabel: #ff946d; --buyersLabel: #96c4ff; }
+  </style>
   <defs>
     <circle id="dot" r="15"/>
     <g id="ten">
@@ -8,21 +11,21 @@
       <use href="#dot" x="301"/><use href="#dot" x="344"/><use href="#dot" x="387"/>
     </g>
   </defs>
-  <rect width="840" height="630" fill="#fffbef"/>
+  <rect width="840" height="630" fill="var(--paper, #fffbef)"/>
   <text x="45" y="77" font-size="48" font-weight="bold" letter-spacing="-2">Who ordered again?</text>
-  <path stroke="#d8d8c8" stroke-width="2" d="M48 111H792"/>
-  <g transform="translate(63 174)" fill="#466aab">
+  <path stroke="var(--line, #d8d8c8)" stroke-width="2" d="M48 111H792"/>
+  <g transform="translate(63 174)" fill="var(--buyers, #466aab)">
     <use href="#ten"/><use href="#ten" y="43"/><use href="#ten" y="86"/>
     <use href="#ten" y="129"/><use href="#ten" y="172"/><use href="#ten" y="215"/>
     <use href="#ten" y="258"/><use href="#ten" y="301"/><use href="#ten" y="344"/>
     <use href="#ten" y="387"/>
-    <g fill="#dc512b">
+    <g fill="var(--repeat, #dc512b)">
       <use href="#dot"/><use href="#dot" x="43"/><use href="#dot" x="86"/>
     </g>
   </g>
   <g font-weight="bold" font-size="76" letter-spacing="-3">
-    <text x="522" y="242" fill="#b9401e">3%</text>
-    <text x="522" y="424" fill="#375993">97%</text>
+    <text x="522" y="242" fill="var(--repeatLabel, #b9401e)">3%</text>
+    <text x="522" y="424" fill="var(--buyersLabel, #375993)">97%</text>
   </g>
   <g font-size="32">
     <text x="525" y="286">2,801 repeat</text><text x="525" y="325">buyers</text>
