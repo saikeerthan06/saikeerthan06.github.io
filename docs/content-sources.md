@@ -2,6 +2,8 @@
 
 The content draws on Sai’s existing portfolio, local project files and coursework repositories. Model scores refer to the evaluation splits in the original work. No project claims clinical validation.
 
+The Flexxon internship entry draws on Sai’s March–May 2026 worklogs and final internship report, especially sections 4.4, 5.4–5.5 and 6.1. The illustration is original portfolio artwork. The reports, internal screenshots and test data stay private.
+
 | Project | Source | Editorial notes |
 | --- | --- | --- |
 | C4AI Avatar | Local `React_AvatarV3` kiosk, January 2026. See `src/App.tsx`, `server/index.js` and `diploma-content-refined.md`. | The chat capture uses the original React interface offline with a sample response based on the course notes. The routing diagram illustrates the text and voice paths. The repository is private. |

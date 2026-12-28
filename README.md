@@ -1,6 +1,6 @@
 # Sai Keerthan’s portfolio
 
-A static Astro portfolio with an interactive typographic sculpture, filterable project carousel and grid, hackathon story and contact details. The [approved interactive design](docs/portfolio-design-v1.html) is the visual reference.
+A static Astro portfolio with an interactive typographic sculpture, filterable project carousel and grid, internship and hackathon stories, and contact details. The [approved interactive design](docs/portfolio-design-v1.html) is the visual reference.
 
 ## Local development
 
@@ -32,7 +32,7 @@ The browser suite serves the production build on port 4322. It covers desktop Ch
 - Edit the introduction and contact links in `src/pages/index.astro`. The portrait and project artwork live in `src/assets/`.
 - Each file in `src/content/projects/` supplies the card, preview dialog and standalone detail page for one project. Its filename is its URL slug. Use `order` for the homepage position, `card` for the cover treatment and short description, and `preview` for the compact case study. The Markdown body and gallery appear at the standalone URL.
 - Set each project's `topics` to one or more of `ai`, `software`, `data` and `hardware`, for example `topics: [ai, software]`. Both layouts share these filters. The `category` field is the more specific label shown on the card. Filter names and order live in `src/data/projectTopics.ts`.
-- Edit the Glasgow Hackathon story, illustration, caption and project link for Experience & Activities in `src/data/activities.ts`.
+- Edit the stories, illustrations, captions and optional project links in `src/data/activities.ts`. Experience & Activities follows the array order.
 - The entrance controller manages dragging, focus, timing and session storage. The renderer draws the sculpture at a given angle. **Replay entrance** repeats the first visit. Reduced motion, direct section links and graphics failure all lead to the settled portfolio.
 - More information about the artwork and project descriptions is in [the source notes](docs/content-sources.md).
 

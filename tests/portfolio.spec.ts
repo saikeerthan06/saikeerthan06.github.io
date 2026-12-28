@@ -403,15 +403,26 @@ for (const [slug, title, repo] of [
   });
 }
 
-test("Experience & Activities shows only the Glasgow Hackathon and links to its project", async ({ page }) => {
+test("Experience & Activities leads with Flexxon and keeps the Glasgow project link", async ({ page }) => {
   await page.goto("./#activities");
   const section = page.getByRole("region", { name: "Experience & Activities" });
-  await expect(section.locator("h3")).toHaveText(["University of Glasgow Hackathon"]);
-  await expect(section.locator("img")).toHaveCount(1);
-  await expect(section.getByRole("img", { name: /Hackathon illustration/ })).toBeVisible();
-  await expect(section.locator("figcaption")).toHaveText("17 October 2024 · SIT Punggol Campus, Singapore");
+  const entries = section.getByRole("article");
+  await expect(entries).toHaveCount(2);
+  await expect(entries.locator("h3")).toHaveText([
+    "QA engineering internship at Flexxon",
+    "University of Glasgow Hackathon",
+  ]);
+  await expect(entries.first()).toContainText("X-PHY Connect");
+  await expect(entries.first().getByRole("img", { name: /X-PHY drive/ })).toBeVisible();
+  await expect(entries.last().getByRole("img", { name: /Hackathon illustration/ })).toBeVisible();
+  await expect(entries.first().locator("figcaption")).toHaveText("March–May 2026 · 12 weeks · Singapore");
+  await expect(entries.last().locator("figcaption")).toHaveText("17 October 2024 · SIT Punggol Campus, Singapore");
+  for (const image of await entries.getByRole("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
   await expect(section.locator("button")).toHaveCount(0);
-  await section.getByRole("link", { name: /Explore the hackathon project/ }).click();
+  await entries.last().getByRole("link", { name: /Explore the hackathon project/ }).click();
   await expect(page).toHaveURL(/\/projects\/glasgow-hackathon\/$/);
 });
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>Flexxon internship, X-PHY Connect testing</title>
+  <rect width="900" height="600" fill="#103c40"/>
+  <g fill="#fff4d9" font-family="Helvetica Neue,Arial,sans-serif" font-size="25">
+    <text x="48" y="63" font-weight="bold">Flexxon</text>
+    <text x="852" y="63" text-anchor="end">12 WEEKS</text>
+    <path stroke="#fff4d9" stroke-width="2" d="M48 88H852"/>
+    <text x="43" y="489" font-size="113" letter-spacing="-5" font-weight="bold">X-PHY</text>
+    <text x="853" y="489" text-anchor="end" font-size="113" letter-spacing="-6" font-weight="bold" fill="#92e3be">’26</text>
+    <text x="49" y="551" font-size="31">iOS testing &amp; cybersecurity R&amp;D</text>
+  </g>
+  <defs>
+    <g id="check">
+      <circle r="23" fill="#92e3be"/>
+      <path d="M-10 0l7 7 14-15" fill="none" stroke="#103c40" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path id="star" d="M0-24Q2-2 22 0Q2 2 0 24Q-2 2-22 0Q-2-2 0-24" fill="#ffd185"/>
+  </defs>
+  <g fill="none" stroke="#65b4a6" stroke-width="4" stroke-linecap="round">
+    <path d="M49 175h47l58 58h597l55 55h45"/>
+    <path d="M49 288h49l55-55M750 233l58-58h43"/>
+    <path d="M288 185h78l47-47h99M548 285h-80l-47 47h-82" stroke-width="2"/>
+    <circle cx="517" cy="138" r="5"/><circle cx="334" cy="332" r="5"/>
+  </g>
+  <use href="#check" x="358" y="233"/><use href="#check" x="426" y="233"/><use href="#check" x="494" y="233"/>
+  <g transform="translate(224 235) rotate(-12)">
+    <rect x="-70" y="-113" width="138" height="231" rx="26" fill="#0a252d"/>
+    <rect x="-67" y="-118" width="138" height="231" rx="26" fill="#fff4d9"/>
+    <rect x="-59" y="-110" width="122" height="215" rx="20" fill="#1d5e60"/>
+    <rect x="-19" y="-102" width="42" height="10" rx="5" fill="#0a252d"/>
+    <circle cx="2" cy="-33" r="40" fill="#ffd185"/>
+    <path d="M2-55v22l15 8" fill="none" stroke="#103c40" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-37 32h78M-37 51h54M-12 96h28" stroke="#fff4d9" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(654 237) rotate(9)">
+    <rect x="-108" y="-76" width="216" height="164" rx="18" fill="#0a252d"/>
+    <rect x="-108" y="-86" width="216" height="164" rx="18" fill="#92e3be"/>
+    <rect x="-92" y="-70" width="184" height="132" rx="11" fill="#175358"/>
+    <path d="M-25-9v-15a25 25 0 0 1 50 0v15" fill="none" stroke="#fff4d9" stroke-width="10"/>
+    <rect x="-40" y="-16" width="80" height="56" rx="9" fill="#ffd185"/>
+    <circle cy="7" r="8" fill="#103c40"/>
+    <path d="M0 9v15" stroke="#103c40" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-69 77h28M-33 77h62" stroke="#ffd185" stroke-width="8"/>
+  </g>
+  <use href="#star" x="109" y="346"/><use href="#star" x="806" y="132"/>
+</svg>
