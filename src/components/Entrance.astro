@@ -7,14 +7,14 @@ import munkart from '../assets/universe/munkart-logo.png';
 import aimestics from '../assets/aimestics-logo.jpg';
 import aimesticsDark from '../assets/aimestics-logo-dark.jpg';
 import chip from '../assets/universe/chip.webp';
-import shield from '../assets/universe/shield.webp';
+import xphy from '../assets/universe/x-phy-logo.webp';
 import network from '../assets/universe/network.webp';
 
 const satellites: { project: string; image: ImageMetadata; logoWidth?: number; dark?: ImageMetadata }[] = [
   { project: 'SynTalk AI', image: syntalk, logoWidth: 320 },
   { project: 'IoT Weather Station', image: chip },
   { project: 'AIMestics', image: aimestics, logoWidth: 420, dark: aimesticsDark },
-  { project: 'X-PHY Connect', image: shield },
+  { project: 'X-PHY Connect', image: xphy, logoWidth: xphy.width },
   { project: 'SafePlant+', image: safeplant, logoWidth: 560 },
   { project: 'BERT', image: network },
   { project: 'MunKart', image: munkart, logoWidth: 460 },
@@ -40,7 +40,7 @@ const stars = [
       ))}
       {satellites.map(({ project, image, logoWidth, dark }) => (
         <span data-orbiter={project} class:list={['orbiter', { 'orbit-logo': logoWidth }]}>
-          {logoWidth ? (
+          {logoWidth && logoWidth < image.width ? (
             <Image src={image} width={logoWidth} format="webp" quality={90} loading="eager" alt="" draggable="false" />
           ) : (
             <img src={image.src} width={image.width} height={image.height} alt="" draggable="false" />
@@ -163,6 +163,11 @@ const stars = [
 [data-orbiter="SafePlant+"] img { width:206%; translate:-49.4% -50.3%; }
 [data-orbiter="MunKart"] { width:calc(var(--object-size) * .89); aspect-ratio:1.25; border-radius:18% / 22%; }
 [data-orbiter="MunKart"] img { width:141%; }
+[data-orbiter="X-PHY Connect"] {
+  width:calc(var(--object-size) * .91); aspect-ratio:1.35; border-radius:16% / 22%;
+  background:#151521;
+}
+[data-orbiter="X-PHY Connect"] img { width:83%; }
 [data-orbiter="AIMestics"] { width:var(--object-size); aspect-ratio:1.45; border-radius:15% / 22%; }
 :root:not([data-theme="dark"]) .orbit-logo img + img,
 :root[data-theme="dark"] .orbit-logo img:not(:last-child) { display:none; }

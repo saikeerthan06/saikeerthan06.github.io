@@ -633,6 +633,7 @@ test("reduced motion opens About immediately and supports a static replay", asyn
   await expect(logo("SynTalk AI")).toHaveAttribute("src", /syntalk-logo/);
   await expect(logo("SafePlant+")).toHaveAttribute("src", /safeplant-plus/);
   await expect(logo("MunKart")).toHaveAttribute("src", /munkart-logo/);
+  await expect(logo("X-PHY Connect")).toHaveAttribute("src", /x-phy-logo/);
   await expect(logo("AIMestics")).toHaveAttribute("src", /aimestics-logo\./);
   await themeSwitch(page).click();
   await expect(logo("AIMestics")).toHaveAttribute("src", /aimestics-logo-dark/);
