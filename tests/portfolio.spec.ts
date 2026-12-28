@@ -643,12 +643,19 @@ test("a direct section link bypasses the entrance even with motion enabled", asy
   await expect(page.locator("#contact")).toBeInViewport();
 });
 
+async function openTimedEntrance(page: Page) {
+  // Drive animation frames on the browser clock so CI load cannot shorten the test window.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
+  await page.goto("./");
+}
+
 test("five project symbols orbit, reveal About automatically and replay only on request in the same tab", async ({
   page,
   context,
 }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await openTimedEntrance(page);
   const stage = page.locator(".universe");
   const objects = stage.locator("[data-orbiter]");
   await expect(phase(page)).toHaveAttribute("data-phase", "orbiting");
@@ -658,9 +665,13 @@ test("five project symbols orbit, reveal About automatically and replay only on 
     const { x, y } = el.getBoundingClientRect();
     return [Math.round(x), Math.round(y)];
   });
+  await page.clock.fastForward(800);
   const start = await position();
-  await expect.poll(position).not.toEqual(start);
-  await expect(stage).toBeVisible();
+  await page.clock.fastForward(800);
+  expect(await position()).not.toEqual(start);
+  await page.clock.fastForward(2000);
+  await expect(phase(page)).toHaveAttribute("data-phase", "orbiting");
+  await page.clock.fastForward(80);
   await expect(phase(page)).toHaveAttribute("data-phase", "revealed");
   await expect(stage).toBeHidden();
   await expect(page.locator("#portfolio-sections")).not.toHaveAttribute("inert");
@@ -685,11 +696,18 @@ test("five project symbols orbit, reveal About automatically and replay only on 
   await second.close();
 });
 
-test("the orbit closes on the About portrait and a click opens the page immediately", async ({ page }) => {
+test("About opens if the browser suspends animation frames", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
-  await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
-  await page.goto("./");
+  await page.addInitScript(() => { window.requestAnimationFrame = () => 0; });
+  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await expect(phase(page)).toHaveAttribute("data-phase", "orbiting");
+  await expect(phase(page)).toHaveAttribute("data-phase", "revealed", { timeout: 9000 });
+  await expect(page.locator("#portfolio-sections")).not.toHaveAttribute("inert");
+  await expect(page.locator("#about-title")).toBeInViewport();
+});
+
+test("the orbit closes on the About portrait and a click opens the page immediately", async ({ page }) => {
+  await openTimedEntrance(page);
   const objects = page.locator("[data-orbiter], .pf-portrait");
   await expect(objects).toHaveCount(6);
   await objects.evaluateAll((images: HTMLImageElement[]) => Promise.all(images.map(image => image.decode())));

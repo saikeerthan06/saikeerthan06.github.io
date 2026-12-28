@@ -1,5 +1,6 @@
 const orbitDuration = 2360;
 const revealDuration = 1290;
+const duration = orbitDuration + revealDuration;
 const progress = (time: number, start: number, end: number) =>
   Math.max(0, Math.min(1, (time - start) / (end - start)));
 function ease(t: number) {
@@ -19,6 +20,7 @@ export function initEntrance(root: HTMLElement) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const html = document.documentElement;
   let animation = 0;
+  let deadline = 0;
   let started = 0;
   let radiusX = 0, radiusY = 0;
   let dx = 0, dy = 0, initialScale = 1;
@@ -75,6 +77,7 @@ export function initEntrance(root: HTMLElement) {
   function finish() {
     if (!playing()) return;
     cancelAnimationFrame(animation);
+    clearTimeout(deadline);
     root.dataset.phase = "revealed";
     root.style.removeProperty("--arrived");
     root.style.removeProperty("--details");
@@ -88,7 +91,7 @@ export function initEntrance(root: HTMLElement) {
   }
 
   function tick(now: number) {
-    if (now - started >= orbitDuration + revealDuration) return finish();
+    if (now - started >= duration) return finish();
     draw(now - started);
     animation = requestAnimationFrame(tick);
   }
@@ -102,8 +105,11 @@ export function initEntrance(root: HTMLElement) {
     measure();
     started = performance.now();
     // An explicit replay with reduced motion is a still, dismissed by the visitor.
-    if (reduced.matches) draw(800);
-    else tick(started);
+    if (reduced.matches) return draw(800);
+    // A backgrounded or busy browser can suspend animation frames mid-orbit.
+    // Release the page on schedule even if the last frame never arrives.
+    deadline = window.setTimeout(finish, duration);
+    tick(started);
   }
 
   control.hidden = false;
