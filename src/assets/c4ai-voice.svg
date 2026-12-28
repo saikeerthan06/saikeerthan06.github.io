@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#fff">
+  <title>Voice and chat</title>
+  <rect width="960" height="520" fill="#161538"/>
+  <defs>
+    <linearGradient id="wave"><stop stop-color="#9275ff"/><stop offset=".58" stop-color="#dfb4ff"/><stop offset="1" stop-color="#40e8f4"/></linearGradient>
+    <linearGradient id="bubble" x2=".9" y2=".85"><stop stop-color="#433784"/><stop offset=".8" stop-color="#211f56"/></linearGradient>
+  </defs>
+  <g stroke="url(#wave)" stroke-width="2.4" fill="none" opacity=".75">
+    <path d="M-20 220 C190 30 185 580 360 210 S650 60 770 286 S930 60 985 270"/>
+    <path d="M-20 225 C190 52 185 554 360 216 S650 84 770 276 S930 75 985 273"/>
+    <path d="M-20 230 C190 74 185 528 360 222 S650 108 770 266 S930 90 985 276"/>
+    <path d="M-20 235 C190 96 185 502 360 228 S650 132 770 256 S930 105 985 279"/>
+    <path d="M-20 240 C190 118 185 476 360 234 S650 156 770 246 S930 120 985 282"/>
+    <path d="M-20 245 C190 140 185 450 360 240 S650 180 770 236 S930 135 985 285"/>
+    <path d="M-20 250 C190 162 185 424 360 246 S650 204 770 226 S930 150 985 288"/>
+    <path d="M-20 255 C190 184 185 398 360 252 S650 228 770 216 S930 165 985 291"/>
+    <path d="M-20 260 C190 206 185 372 360 258 S650 252 770 206 S930 180 985 294"/>
+    <path d="M-20 265 C190 228 185 346 360 264 S650 276 770 196 S930 195 985 297"/>
+    <path d="M-20 270 C190 250 185 320 360 270 S650 300 770 186 S930 210 985 300"/>
+    <path d="M-20 275 C190 272 185 294 360 276 S650 324 770 176 S930 225 985 303"/>
+    <path d="M-20 280 C190 294 185 268 360 282 S650 348 770 166 S930 240 985 306"/>
+    <path d="M-20 285 C190 316 185 242 360 288 S650 372 770 156 S930 255 985 309"/>
+    <path d="M-20 290 C190 338 185 216 360 294 S650 396 770 146 S930 270 985 312"/>
+    <path d="M-20 295 C190 360 185 190 360 300 S650 420 770 136 S930 285 985 315"/>
+    <path d="M-20 300 C190 382 185 164 360 306 S650 444 770 126 S930 300 985 318"/>
+    <path d="M-20 305 C190 404 185 138 360 312 S650 468 770 116 S930 315 985 321"/>
+    <path d="M-20 310 C190 426 185 112 360 318 S650 492 770 106 S930 330 985 324"/>
+  </g>
+  <path d="M476 83C596 83 690 152 690 251S596 416 476 416Q432 416 395 404L306 457 324 362Q263 313 263 251C263 152 357 83 476 83Z" fill="url(#bubble)" stroke="url(#wave)" stroke-width="8"/>
+  <g stroke-linecap="round" stroke-width="18" stroke="#c2bbff">
+    <path d="M350 235.5v29" stroke="#c4adff"/>
+    <path d="M382 214v72" stroke="#c4adff"/>
+    <path d="M414 188.5v123" stroke="#c4adff"/>
+    <path d="M446 217v66" stroke="#c4adff"/>
+    <path d="M478 158v184" stroke="white"/>
+    <path d="M510 203.5v93" stroke="#76f5eb"/>
+    <path d="M542 179v142" stroke="#76f5eb"/>
+    <path d="M574 219v62" stroke="#76f5eb"/>
+    <path d="M606 237.5v25" stroke="#76f5eb"/>
+  </g>
+</svg>

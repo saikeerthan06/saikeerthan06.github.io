@@ -1,7 +1,8 @@
 ---
 title: Parkinson’s classification
 date: "2024-08"
-order: 4
+order: 12
+topics: [ai, data]
 category: Machine learning
 summary: Exploring vocal-frequency data with decision trees and random forests in a machine learning coursework project.
 card:

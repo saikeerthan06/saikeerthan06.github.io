@@ -30,6 +30,8 @@ img {max-width:100%; height:auto;}
 .gallery-image-stage { background: var(--surface); border-radius: 14px; height: 350px; display: flex; align-items: center; justify-content: center; padding: 18px; overflow: hidden; }
 .gallery-image-stage img { width: 100%; height: 100%; object-fit: contain; }
 .gallery-image-frame { height: 100%; max-width: 100%; }
+.gallery-image-stage.phone-screen { height: clamp(440px, 70svh, 680px); }
+.phone-screen img { width: auto; border-radius: 9% / 4%; }
 .gallery-image-frame.safeplant-window { position: relative; aspect-ratio: 1200 / 1056; border-radius: 9px; overflow: hidden; box-shadow: 0 6px 16px #0002; }
 .gallery-image-stage .safeplant-window img { position: absolute; width: 155.833%; max-width: none; height: auto; left: -4.5%; top: -3.788%; }
 .gallery-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }

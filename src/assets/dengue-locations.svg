@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#fff">
+  <title>Mapping neighbourhoods</title>
+  <rect width="960" height="520" fill="#123f48"/>
+  <defs>
+    <pattern id="roads" width="154" height="128" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+      <path d="M0 4H154M5 0V128" stroke="#326368" stroke-width="10"/>
+      <path d="M0 51H154M83 0V51M42 51V128M115 52V128" stroke="#28585e" stroke-width="4"/>
+    </pattern>
+    <g id="pin">
+      <path fill="#ff8557" d="M0 0C-29-45-98-102-98-181a98 98 0 1 1 196 0C98-102 29-45 0 0Z"/>
+      <circle cy="-181" r="44" fill="#ffefd4"/>
+    </g>
+  </defs>
+  <path fill="url(#roads)" d="M0 0H960V520H0z"/>
+  <path d="M-50 430C244 518 290 46 496 180S789 535 1010 260" fill="none" stroke="#62bfbe" stroke-width="31"/>
+  <path d="M8 180L256 359 477 394 784 217 970 207" stroke="#eecc87" stroke-width="7" stroke-dasharray="14 12" fill="none"/>
+  <g fill="none" stroke="#ffac65" stroke-width="4"><ellipse cx="477" cy="394" rx="142" ry="52"/><ellipse cx="477" cy="394" rx="89" ry="32"/></g>
+  <use href="#pin" transform="translate(256 359) scale(.54)"/>
+  <use href="#pin" transform="translate(784 217) scale(.45)"/>
+  <use href="#pin" transform="translate(477 394) scale(1.16)"/>
+</svg>

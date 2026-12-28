@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>University of Glasgow Singapore Hackathon, 17 October 2024</title>
+  <rect width="900" height="600" fill="#243860"/>
+  <g fill="#fff4d9" font-family="Helvetica Neue,Arial,sans-serif" font-size="25">
+    <text x="48" y="63" font-weight="bold">University of Glasgow</text>
+    <text x="852" y="63" text-anchor="end">17 OCT 2024</text>
+    <path stroke="#fff4d9" stroke-width="2" d="M48 88H852"/>
+    <text x="43" y="489" font-size="113" letter-spacing="-5" font-weight="bold">Hackathon</text>
+    <text x="853" y="489" text-anchor="end" font-size="113" letter-spacing="-6" font-weight="bold" fill="#f7d999">’24</text>
+    <text x="49" y="551" font-size="31">SIT Punggol Campus, Singapore</text>
+  </g>
+  <g transform="rotate(-9 335 240)">
+    <path fill="#f7d999" d="M325 117a184 109 0 1 1-58 213l-97 38 36-61a184 109 0 0 1 119-190Z"/>
+    <path d="M235 185l-45 40 45 40m112-80 45 40-45 40m-75 11 38-102" fill="none" stroke="#243860" stroke-width="17" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(10 -10) rotate(8 563 260)">
+    <path fill="#f68a58" d="M580 154a180 104 0 1 0 58 202l94 33-35-54a180 104 0 0 0-117-181Z"/>
+    <g fill="#243860">
+      <circle cx="514" cy="259" r="19"/><circle cx="580" cy="259" r="19"/><circle cx="646" cy="259" r="19"/>
+    </g>
+  </g>
+  <path d="M88 184v62m-31-31h62m658-58 32 46m-39-7 46-32" fill="none" stroke="#a1ccc7" stroke-width="9"/>
+</svg>

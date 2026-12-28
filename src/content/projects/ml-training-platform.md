@@ -1,7 +1,8 @@
 ---
 title: ML training platform
 date: "2025-08"
-order: 3
+order: 11
+topics: [ai, software]
 category: AI & application development
 summary: A group project connecting dataset upload, model training, and inference in one application.
 card:

@@ -1,7 +1,8 @@
 ---
 title: EZ-Lock
 date: "2023-06"
-order: 1
+order: 9
+topics: [hardware]
 category: Physical computing
 summary: An Arduino-powered parcel-security prototype, developed through hands-on testing and iteration.
 card:

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#203151">
+  <title>DengueOps records by year</title>
+  <rect width="840" height="560" fill="#edf7ef"/>
+  <text x="52" y="62" font-weight="bold" font-size="40">Records by year</text>
+  <text x="53" y="100" font-size="25">Number of rows in the combined dataset</text>
+  <rect x="164" y="136" width="152.1" height="30" rx="4" fill="#116962"/>
+  <text x="56" y="160">2015</text><text x="332.1" y="160">5,476</text>
+  <rect x="164" y="199" width="338.4" height="30" rx="4" fill="#116962"/>
+  <text x="56" y="223">2016</text><text x="518.4" y="223">12,181</text>
+  <rect x="164" y="262" width="25.2" height="30" rx="4" fill="#116962"/>
+  <text x="56" y="286">2017</text><text x="205.2" y="286">907</text>
+  <rect x="164" y="325" width="47.1" height="30" rx="4" fill="#116962"/>
+  <text x="56" y="349">2018</text><text x="227.1" y="349">1,694</text>
+  <rect x="164" y="388" width="504.4" height="30" rx="4" fill="#116962"/>
+  <text x="56" y="412">2019</text><text x="684.4" y="412">18,158</text>
+  <rect x="164" y="451" width="515.6" height="30" rx="4" fill="#116962"/>
+  <text x="56" y="475">2020</text><text x="695.6" y="475">18,560</text>
+</svg>

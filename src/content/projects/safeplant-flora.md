@@ -1,12 +1,13 @@
 ---
 title: SafePlant+ & Flora
 date: "2025-02"
-order: 2
+order: 10
+topics: [ai, software]
 category: Computer vision
 summary: I worked on Flora’s preliminary model and the PyQt6 application that brings it to life.
 card:
   description: "A desktop app that reads disease patterns in leaves."
-  image: ../../assets/flora-leaf.webp
+  image: ../../assets/safeplant-logos.png
 preview:
   intro: "I developed the preliminary Flora model for classifying plant disease and the PyQt6 desktop application that displays its predictions."
   heading: "From leaf to prediction"

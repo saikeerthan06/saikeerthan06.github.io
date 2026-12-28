@@ -52,7 +52,7 @@ const projects = await getProjects();
 }
 .pf-portrait {
   display: block; grid-area: portrait; justify-self: end; width: min(100%,315px);
-  aspect-ratio: 1.06; height: auto; object-fit: cover; object-position: center 40%; border-radius: 4px;
+  aspect-ratio: 1; height: auto; object-fit: cover; object-position: center 40%; border-radius: 50%;
 }
 .pf-contact {
   margin: 0 5.7%; padding: clamp(28px,4.5cqw,48px) 0;
@@ -74,7 +74,6 @@ const projects = await getProjects();
   .pf-about-copy {display:contents;}
   .pf-about h2 {grid-area:label;margin:0 0 4px;}
   .pf-name {grid-area:name;align-self:start;margin:0;font-size:clamp(31px,9.5cqw,46px);}
-  .pf-portrait {aspect-ratio:4/5;}
   .pf-bio {grid-area:bio;margin-top:17px;max-width:none;}
 }
 @media(pointer:coarse) {

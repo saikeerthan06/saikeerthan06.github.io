@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="28" fill="#fff">
+  <title>Two ways to receive one answer</title>
+  <rect width="840" height="560" fill="#171638"/>
+  <text x="420" y="68" font-size="39" font-weight="bold">One question, two outputs</text>
+  <g fill="none" stroke="#94a3e5" stroke-width="4" stroke-linecap="round">
+    <path d="M420 210V268H218V335m-13-13 13 13 13-13M420 268H622V335m-13-13 13 13 13-13"/>
+  </g>
+  <rect x="151" y="108" width="538" height="104" rx="21" fill="#383574"/>
+  <text x="420" y="151" font-size="31" font-weight="bold">RAGFlow</text>
+  <text x="420" y="186" font-size="25">Answer from course material</text>
+  <rect x="37" y="351" width="360" height="158" rx="21" fill="#cabaff"/>
+  <rect x="443" y="351" width="360" height="158" rx="21" fill="#8edbd4"/>
+  <g fill="#172345">
+    <text x="217" y="404" font-size="34" font-weight="bold">Screen</text>
+    <text x="217" y="447">Stream the full</text><text x="217" y="480">written answer</text>
+    <text x="623" y="404" font-size="34" font-weight="bold">Voice</text>
+    <text x="623" y="447">Speak a summary</text><text x="623" y="480">or a full module list</text>
+  </g>
+</svg>

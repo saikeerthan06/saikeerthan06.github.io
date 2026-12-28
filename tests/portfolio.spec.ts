@@ -2,6 +2,15 @@ import { test, expect, type Page } from "@playwright/test";
 
 const safeplant = "projects/safeplant-flora/";
 const slugs = [
+  "sayless-ai",
+  "aimestics",
+  "glasgow-hackathon",
+  "customer-retention-prediction",
+  "c4ai-avatar",
+  "dengueops",
+  "bert-resume-classification",
+  "munkart",
+  "salary-intelligence",
   "ez-lock",
   "safeplant-flora",
   "ml-training-platform",
@@ -74,14 +83,93 @@ test("carousel arrows, keyboard and edge of next card", async ({ page }) => {
   await expect(cards.first()).toBeFocused();
 });
 
-test("third card opens a sharp panel and returns to the same card and scroll position", async ({
+test("the compact grid keeps all projects in order and opens the same previews", async ({ page }) => {
+  await page.goto("./#work");
+  const grid = page.getByRole("button", { name: "Grid", exact: true });
+  const carousel = page.getByRole("button", { name: "Carousel", exact: true });
+  await expect(carousel).toHaveAttribute("aria-pressed", "true");
+  await grid.click();
+  await expect(grid).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Next projects" })).toBeHidden();
+  const cards = rail(page).getByRole("link");
+  expect(await cards.evaluateAll(items => items.map(item => item.id))).toEqual(slugs);
+  const width = page.viewportSize()!.width;
+  const columns = width < 680 ? 2 : width < 1024 ? 3 : 4;
+  expect(await cards.evaluateAll(items => items.filter(item =>
+    item.getBoundingClientRect().top === items[0].getBoundingClientRect().top).length)).toBe(columns);
+  expect(await rail(page).evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await expect(rail(page).locator(".pf-blurb:visible, .pf-year:visible")).toHaveCount(0);
+  await expect(rail(page).locator(".pf-art img:visible")).toHaveCount(slugs.length);
+  await expect(rail(page).locator(".pf-project-meta:visible")).toHaveCount(slugs.length);
+  const project = page.locator("#dengueops");
+  await project.click();
+  await expect(dialog(page).getByRole("heading", { level: 2 })).toHaveText("DengueOps Singapore");
+  await page.keyboard.press("Escape");
+  await expect(project).toBeFocused();
+  await expect(grid).toHaveAttribute("aria-pressed", "true");
+  await carousel.click();
+  await expect(cards.first().locator(".pf-blurb")).toBeVisible();
+});
+
+test("both views share category counts, overlapping matches and the All reset", async ({ page }) => {
+  await page.goto("./#work");
+  const categories = page.getByRole("group", { name: "Project categories" });
+  const cards = rail(page).getByRole("link");
+  const results = () => cards.evaluateAll(items => items.map(item => item.id));
+  for (const [name, count] of [
+    ["AI & ML", 10], ["Software", 6], ["Data Science", 6], ["IoT & Hardware", 3], ["All", 14],
+  ] as const) {
+    const filter = categories.getByRole("button", { name, exact: true });
+    await expect(filter.locator("span")).toHaveText(String(count));
+    await filter.click();
+    await expect(cards).toHaveCount(count);
+    const matches = await results();
+    if (name === "AI & ML" || name === "Data Science") expect(matches).toContain("glasgow-hackathon");
+    if (name === "All") expect(matches).toEqual(slugs);
+    const toggle = page.getByRole("group", { name: "Project view" });
+    await toggle.getByRole("button", { pressed: false }).click();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    expect(await results()).toEqual(matches);
+  }
+});
+
+test("filtered carousel skips hidden cards and restores position after switching views", async ({ page }) => {
+  await page.goto("./#work");
+  const next = page.getByRole("button", { name: "Next projects" });
+  await next.click();
+  await expect.poll(() => offset(page)).toBeGreaterThan(20);
+  await page.getByRole("button", { name: "IoT & Hardware" }).click();
+  const cards = rail(page).getByRole("link");
+  expect(await cards.evaluateAll(items => items.map(item => item.id))).toEqual([
+    "munkart", "ez-lock", "iot-weather-station",
+  ]);
+  await expect.poll(() => offset(page)).toBe(0);
+  await cards.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#ez-lock")).toBeFocused();
+  await expect.poll(() => offset(page)).toBeGreaterThan(20);
+  const position = await offset(page);
+  await page.getByRole("button", { name: "Grid", exact: true }).click();
+  await cards.last().click();
+  await expect(dialog(page)).toBeVisible();
+  await page.goBack();
+  await expect(cards.last()).toBeFocused();
+  await expect(cards).toHaveCount(3);
+  await page.getByRole("button", { name: "Carousel", exact: true }).click();
+  await expect.poll(() => offset(page)).toBeCloseTo(position, 0);
+  await page.getByRole("button", { name: "Previous projects" }).click();
+  await expect.poll(() => offset(page)).toBe(0);
+});
+
+test("training platform opens a sharp panel and returns to the same card and scroll position", async ({
   page,
 }) => {
   await page.goto("./#work");
   const card = page.locator("#ml-training-platform");
   await rail(page).locator("a").first().focus();
-  await page.keyboard.press("ArrowRight");
-  await page.keyboard.press("ArrowRight");
+  for (let i = 0; i < slugs.indexOf("ml-training-platform"); i++) {
+    await page.keyboard.press("ArrowRight");
+  }
   await expect(card).toBeFocused();
   await expect.poll(() => offset(page)).toBeGreaterThan(30);
   const x = await offset(page);
@@ -134,24 +222,130 @@ test("third card opens a sharp panel and returns to the same card and scroll pos
   await expect(panel).toHaveCount(0);
 });
 
-test("activity caption, photograph and counter move together while the introduction stays put", async ({
-  page,
-}) => {
-  await page.goto("./#activities");
-  const photo = page.locator(".pf-album-photo:visible");
-  const caption = page.locator(".pf-album-caption");
-  const copy = await page.locator(".pf-album-copy").innerText();
-  const original = await photo.getAttribute("src");
-  for (const count of ["2 / 3", "3 / 3", "1 / 3"]) {
-    await page.getByRole("button", { name: "Next photo" }).click();
-    await expect(page.locator(".pf-album-count")).toHaveText(count);
-    await expect(photo).toHaveCount(1);
-    await expect(caption).toHaveText(
-      (await photo.getAttribute("data-caption"))!,
-    );
+test("SayLess AI leads with the SynTalk logo and its three demo screens", async ({ page }) => {
+  await page.goto("./#work");
+  const first = rail(page).getByRole("link").first();
+  await expect(first).toHaveAccessibleName("Learn more about SayLess AI");
+  await expect(first).toBeInViewport();
+  await expect(first.locator("img")).toHaveAttribute("src", /syntalk-logo/);
+  await first.click();
+  const panel = dialog(page);
+  await expect(panel.getByRole("heading", { name: "SayLess AI" })).toBeVisible();
+  await expect(panel.locator("figure img")).toHaveCount(2);
+  await panel.getByRole("link", { name: "Read full project" }).click();
+  await expect(page).toHaveURL(/\/projects\/sayless-ai\/$/);
+  const controls = page.locator("[data-gallery-button]");
+  await expect(controls).toHaveCount(3);
+  for (const button of await controls.all()) {
+    await button.click();
+    const screen = page.locator("[data-gallery-slide]:visible img");
+    await expect.poll(() => screen.evaluate((img: HTMLImageElement) => img.naturalHeight)).toBeGreaterThan(0);
+    await expect(screen).toBeVisible();
   }
-  await expect(photo).toHaveAttribute("src", original!);
-  expect(await page.locator(".pf-album-copy").innerText()).toBe(copy);
+  await expect(page.locator("[data-gallery-slide]:visible figcaption")).toContainText("meeting prep");
+});
+
+test("AIMestics follows SayLess AI and opens the alignment and masking gallery", async ({ page }) => {
+  await page.goto("./#work");
+  const card = rail(page).getByRole("link").nth(1);
+  await expect(card).toHaveAccessibleName("Learn more about AIMestics");
+  await expect(card.locator("img")).toHaveAttribute("src", /aimestics-logo/);
+  await card.click();
+  await expect(dialog(page).getByRole("heading", { name: "Matching the scale" })).toBeVisible();
+  await dialog(page).getByRole("link", { name: "Read full project" }).click();
+  await expect(page).toHaveURL(/\/projects\/aimestics\/$/);
+  await expect(page.getByRole("heading", { name: "AIMestics" })).toBeVisible();
+  const controls = page.locator("[data-gallery-button]");
+  await expect(controls).toHaveCount(3);
+  for (const button of await controls.all()) {
+    await button.click();
+    const image = page.locator("[data-gallery-slide]:visible img");
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator("[data-gallery-slide]:visible figcaption")).toContainText("mask");
+});
+
+test("Glasgow opens the technical preview, notebook results and original plot", async ({ page }) => {
+  await page.goto("./#work");
+  await page.locator("#glasgow-hackathon").click();
+  const panel = dialog(page);
+  await expect(panel.getByRole("heading", { name: "Did a bigger network help?" })).toBeVisible();
+  await panel.getByRole("link", { name: "Read full project" }).click();
+  await expect(page).toHaveURL(/\/projects\/glasgow-hackathon\/$/);
+  await expect(page.locator(".prose")).toContainText("0.822");
+  await expect(page.getByRole("link", { name: /notebook on GitHub/ })).toHaveAttribute(
+    "href", "https://github.com/saikeerthan06/Glasgow-Hackathon/blob/Final-File/glasgow2%20copy.ipynb",
+  );
+  for (const button of await page.locator("[data-gallery-button]").all()) {
+    await button.click();
+    await expect.poll(() => page.locator("[data-gallery-slide]:visible img")
+      .evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator("[data-gallery-slide]:visible figcaption")).toContainText("XGBoost");
+});
+
+test("customer retention opens the team project, order chart and sources", async ({ page }) => {
+  await page.goto("./#work");
+  await page.locator("#customer-retention-prediction").click();
+  const panel = dialog(page);
+  await expect(panel.locator(".pf-detail-intro")).toContainText("I led a team of four");
+  await panel.getByRole("link", { name: "Read full project" }).click();
+  await expect(page).toHaveURL(/\/projects\/customer-retention-prediction\/$/);
+  await expect(page.getByRole("heading", { name: "My contribution" })).toBeVisible();
+  await expect(page.locator(".prose")).toContainText("2,801");
+  await expect(page.locator("[data-gallery-button]")).toHaveCount(2);
+  await page.locator("[data-gallery-button]").last().click();
+  const plot = page.locator("[data-gallery-slide]:visible");
+  await expect(plot).toContainText("2,573");
+  await expect.poll(() => plot.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByRole("link", { name: /View code on GitHub/ })).toHaveAttribute(
+    "href", "https://github.com/saikeerthan06/309-Project",
+  );
+});
+
+for (const [slug, title, repo] of [
+  ["c4ai-avatar", "C4AI Avatar", null],
+  ["dengueops", "DengueOps Singapore", "Dengue-Analysis-SG"],
+  ["bert-resume-classification", "Résumé classification with BERT", "BERT-NLP"],
+  ["munkart", "MunKart", "M5stack-Project"],
+  ["salary-intelligence", "Salary Intelligence", "BigData-Assignment"],
+] as const) {
+  test(`${title} opens its preview, project page and both gallery images`, async ({ page }) => {
+    await page.goto("./#work");
+    const card = rail(page).locator(`#${slug}`);
+    await expect(card).toHaveAccessibleName(`Learn more about ${title}`);
+    await card.click();
+    const panel = dialog(page);
+    await expect(panel.getByRole("heading", { level: 2 })).toHaveText(title);
+    await panel.getByRole("link", { name: "Read full project" }).click();
+    await expect(page).toHaveURL(new RegExp(`/projects/${slug}/$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    const controls = page.locator("[data-gallery-button]");
+    await expect(controls).toHaveCount(2);
+    for (const button of await controls.all()) {
+      await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      const img = page.locator("[data-gallery-slide]:visible img");
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    }
+    if (repo) {
+      await expect(page.getByRole("link", { name: /on GitHub/ })).toHaveAttribute(
+        "href", `https://github.com/saikeerthan06/${repo}`,
+      );
+    }
+  });
+}
+
+test("Experience & Activities shows only the Glasgow Hackathon and links to its project", async ({ page }) => {
+  await page.goto("./#activities");
+  const section = page.getByRole("region", { name: "Experience & Activities" });
+  await expect(section.locator("h3")).toHaveText(["University of Glasgow Hackathon"]);
+  await expect(section.locator("img")).toHaveCount(1);
+  await expect(section.getByRole("img", { name: /Hackathon illustration/ })).toBeVisible();
+  await expect(section.locator("figcaption")).toHaveText("17 October 2024 · SIT Punggol Campus, Singapore");
+  await expect(section.locator("button")).toHaveCount(0);
+  await section.getByRole("link", { name: /Explore the hackathon project/ }).click();
+  await expect(page).toHaveURL(/\/projects\/glasgow-hackathon\/$/);
 });
 
 test("direct project URL, standalone gallery and return link work after reload", async ({
@@ -193,6 +387,8 @@ test("project links and all gallery images work without JavaScript", async ({
   try {
     const page = await context.newPage();
     await page.goto("./");
+    await expect(page.locator(".pf-views, .pf-filters").filter({ visible: true })).toHaveCount(0);
+    await expect(rail(page).getByRole("link")).toHaveCount(slugs.length);
     await page.locator("#safeplant-flora").click();
     await expect(
       page.getByRole("heading", { name: "My contribution" }),

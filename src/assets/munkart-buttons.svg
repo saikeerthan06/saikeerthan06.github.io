@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#fffdf0">
+  <title>MunKart controls</title>
+  <rect width="840" height="560" fill="#25547f"/>
+  <text x="49" y="72" font-size="43" font-weight="bold">Three buttons, two views</text>
+  <g transform="translate(0 160)">
+    <rect x="46" y="-29" width="82" height="82" rx="18" fill="#ffcc89"/>
+    <text x="87" y="26" text-anchor="middle" font-size="42" fill="#182f49" font-weight="bold">A</text>
+    <text x="158" y="0" font-size="34" font-weight="bold">Restock</text>
+    <text x="158" y="43" font-size="26">Press, double-press or hold to select an item.</text>
+  </g>
+  <g transform="translate(0 306)">
+    <rect x="46" y="-29" width="82" height="82" rx="18" fill="#ffcc89"/>
+    <text x="87" y="26" text-anchor="middle" font-size="42" fill="#182f49" font-weight="bold">B</text>
+    <text x="158" y="0" font-size="34" font-weight="bold">Employee</text>
+    <text x="158" y="43" font-size="26">Check the stock left for each item.</text>
+  </g>
+  <g transform="translate(0 452)">
+    <rect x="46" y="-29" width="82" height="82" rx="18" fill="#ffcc89"/>
+    <text x="87" y="26" text-anchor="middle" font-size="42" fill="#182f49" font-weight="bold">C</text>
+    <text x="158" y="0" font-size="34" font-weight="bold">Customer</text>
+    <text x="158" y="43" font-size="26">Double-press for the cart. Hold to check out.</text>
+  </g>
+</svg>

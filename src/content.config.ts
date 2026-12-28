@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { projectTopics } from './data/projectTopics';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
@@ -15,6 +16,7 @@ const projects = defineCollection({
       date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use a quoted YYYY-MM date.'),
       order: z.number().int().nonnegative(),
       category: z.string().min(1),
+      topics: z.array(z.enum(projectTopics.map(topic => topic.id))).min(1),
       summary: z.string().min(1),
       tags: z.array(z.string().min(1)).min(1),
       card: z.object({ description: z.string().min(1), image: image().optional() }).optional(),

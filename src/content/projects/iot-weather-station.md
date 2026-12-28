@@ -1,7 +1,8 @@
 ---
 title: IoT Weather Station
 date: "2026-02"
-order: 5
+order: 13
+topics: [hardware, software, data]
 category: Internet of Things
 summary: I built a weather station at Nanyang Polytechnic and a dashboard for exploring its readings and forecasts.
 card:

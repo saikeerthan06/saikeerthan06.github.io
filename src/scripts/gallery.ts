@@ -10,7 +10,7 @@ export function initGalleries(root: ParentNode) {
     const select = (index: number, announce = true) => {
       slides.forEach((slide, i) => { slide.hidden = i !== index; });
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      if (status && announce) status.textContent = `Screenshot ${index + 1} of ${slides.length}`;
+      if (status && announce) status.textContent = `Image ${index + 1} of ${slides.length}`;
     };
     buttons.forEach((button, index) => {
       button.addEventListener('click', () => {

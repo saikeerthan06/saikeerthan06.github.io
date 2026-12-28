@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#fff">
+  <title>From words to a category</title>
+  <rect width="960" height="520" fill="#312562"/>
+  <g stroke="#a895f7" stroke-width="3" fill="none">
+    <path d="M214 142Q214 238 349 260T480 387M214 142Q214 225 612 260T480 387M214 142Q214 211 480 260V387"/>
+    <path d="M480 142Q480 238 349 260T480 387M480 142Q480 225 612 260T480 387M480 142Q480 211 480 260V387"/>
+    <path d="M746 142Q746 238 349 260T480 387M746 142Q746 225 612 260T480 387M746 142Q746 211 480 260V387"/>
+  </g>
+  <g text-anchor="middle" font-weight="bold" font-size="40">
+    <rect x="106" y="62" width="216" height="88" rx="20" fill="#edbff4"/>
+    <rect x="372" y="62" width="216" height="88" rx="20" fill="#eedaa4"/>
+    <rect x="638" y="62" width="216" height="88" rx="20" fill="#a8e2d3"/>
+    <g fill="#2c2156"><text x="214" y="120">data</text><text x="480" y="120">science</text><text x="746" y="120">skills</text></g>
+    <g fill="#f9eaff"><circle cx="349" cy="260" r="15"/><circle cx="480" cy="260" r="15"/><circle cx="612" cy="260" r="15"/></g>
+    <rect x="303" y="353" width="354" height="110" rx="55" fill="#7254df" stroke="#c5b6ff" stroke-width="4"/>
+    <text x="480" y="431" font-size="68" letter-spacing="6">BERT</text>
+  </g>
+</svg>

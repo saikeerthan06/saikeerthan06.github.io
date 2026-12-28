@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#203151">
+  <title>BERT classification accuracy by epoch</title>
+  <rect width="840" height="560" fill="#f6f3fc"/>
+  <text x="42" y="55" font-size="38" font-weight="bold">BERT accuracy by epoch</text>
+  <path d="M45 96h46" stroke="#bc5051" stroke-width="7"/><text x="106" y="104" font-size="25">Training</text>
+  <path d="M251 96h46" stroke="#344fbd" stroke-width="7"/><text x="312" y="104" font-size="25">Validation</text>
+  <path d="M112 132H768M112 217H768M112 302H768M112 387H768M112 472H768" stroke="#ccc8d0" stroke-width="2"/>
+  <g text-anchor="end" font-size="25"><text x="94" y="141">100%</text><text x="94" y="226">75%</text><text x="94" y="311">50%</text><text x="94" y="396">25%</text><text x="94" y="481">0%</text></g>
+  <polyline points="112,430 194,309 276,190 358,140 440,133 522,132 604,132 686,132 768,132" fill="none" stroke="#bc5051" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#bc5051"><circle cx="112" cy="430" r="7"/><circle cx="194" cy="309" r="7"/><circle cx="276" cy="190" r="7"/><circle cx="358" cy="140" r="7"/><circle cx="440" cy="133" r="7"/><circle cx="522" cy="132" r="7"/><circle cx="604" cy="132" r="7"/><circle cx="686" cy="132" r="7"/><circle cx="768" cy="132" r="7"/></g>
+  <polyline points="112,345 194,211 276,158 358,137 440,136 522,136 604,136 686,136 768,136" fill="none" stroke="#344fbd" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#344fbd"><circle cx="112" cy="345" r="7"/><circle cx="194" cy="211" r="7"/><circle cx="276" cy="158" r="7"/><circle cx="358" cy="137" r="7"/><circle cx="440" cy="136" r="7"/><circle cx="522" cy="136" r="7"/><circle cx="604" cy="136" r="7"/><circle cx="686" cy="136" r="7"/><circle cx="768" cy="136" r="7"/></g>
+  <g text-anchor="middle"><text x="112" y="518">1</text><text x="194" y="518">2</text><text x="276" y="518">3</text><text x="358" y="518">4</text><text x="440" y="518">5</text><text x="522" y="518">6</text><text x="604" y="518">7</text><text x="686" y="518">8</text><text x="768" y="518">9</text></g>
+</svg>

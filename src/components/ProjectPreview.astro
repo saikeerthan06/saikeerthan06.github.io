@@ -4,7 +4,9 @@ import { formatDate, projectUrl, type Project } from '../lib/projects';
 import { sitePath } from '../lib/urls';
 interface Props { project: Project }
 const { project } = Astro.props;
-const { preview, cover, summary, title, category, date } = project.data;
+const { preview, cover, companion, summary, title, category, date } = project.data;
+const primary = preview?.image ?? cover.src;
+const paired = companion && primary.height > primary.width && companion.src.height > companion.src.width;
 ---
 <template data-project-preview>
   <article class="preview-grid" data-title={title}>
@@ -12,7 +14,10 @@ const { preview, cover, summary, title, category, date } = project.data;
     <h2 id="preview-title">{title}</h2>
     <p class="pf-detail-intro">{preview?.intro ?? summary}</p>
     <figure>
-      <Image src={preview?.image ?? cover.src} widths={[320, 560, 880]} sizes="(max-width:610px) 80vw, 370px" format="webp" alt={preview?.alt ?? cover.alt} />
+      <div class:list={{ 'preview-phones': paired }}>
+        <Image src={primary} widths={[320, 560, 880]} sizes={paired ? '160px' : '(max-width:610px) 80vw, 370px'} alt={preview?.alt ?? cover.alt} />
+        {paired && <Image src={companion.src} widths={[320, 560]} sizes="160px" alt={companion.alt} />}
+      </div>
       <figcaption>{preview?.caption ?? cover.caption}</figcaption>
     </figure>
     {preview && <><h3>{preview.heading}</h3><p>{preview.body}</p></>}
